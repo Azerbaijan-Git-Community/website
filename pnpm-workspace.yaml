@@ -13,5 +13,3 @@ allowBuilds:
   prisma: true
   sharp: true
   unrs-resolver: true
-minimumReleaseAgeExclude:
-  - better-call@1.4.5
