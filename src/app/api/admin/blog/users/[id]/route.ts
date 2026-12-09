@@ -1,8 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
 import { revalidateBlogPost } from "@/lib/sync/sync-omicron";
+import { db } from "@/prisma/db";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -19,7 +19,8 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
   if (!body.success) return NextResponse.json({ error: "Invalid moderation action" }, { status: 400 });
 
   const { id } = await ctx.params;
-  const user = await prisma.user.findUnique({ where: { id }, select: { role: true } });
+  const { User, BlogPost } = db.orm.public;
+  const user = await User.whereUnique({ id }).select("role").first();
   if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
   if (user.role === "admin") return NextResponse.json({ error: "Admins can't be banned here." }, { status: 403 });
 
@@ -33,13 +34,10 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
     await auth.api.unbanUser({ headers: req.headers, body: { userId: id } });
   } else {
     const blogBanned = action === "blog-ban";
-    await prisma.user.update({
-      where: { id },
-      data: { blogBanned, blogBanReason: blogBanned ? (reason ?? null) : null },
-    });
+    await User.whereUnique({ id }).update({ blogBanned, blogBanReason: blogBanned ? (reason ?? null) : null });
   }
 
-  const posts = await prisma.blogPost.findMany({ where: { userId: id }, select: { slug: true } });
+  const posts = await BlogPost.where({ userId: id }).select("slug").all();
   for (const post of posts) revalidateBlogPost(post.slug);
 
   const messages = {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { POST } from "@/app/api/webhooks/showcase/route";
-import { createShowcaseProject, testPrisma } from "@test/db";
+import { createShowcaseProject, testDb } from "@test/db";
 import { fakeGraphQL, fakeShowcaseRegistry } from "@test/github";
 import { request } from "@test/request";
 
@@ -33,7 +33,7 @@ describe("POST /api/webhooks/showcase", () => {
       invalid: [],
       message: "Synced 1 projects, skipped 1 unchanged, deleted 1, invalid 0",
     });
-    const repos = (await testPrisma.showcaseProject.findMany({ orderBy: { repo: "asc" } })).map((p) => p.repo);
+    const repos = (await testDb.orm.public.ShowcaseProject.orderBy((r) => r.repo.asc()).all()).map((p) => p.repo);
     expect(repos).toEqual(["acme/new", "acme/same"]);
   });
 });

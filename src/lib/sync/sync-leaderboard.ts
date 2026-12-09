@@ -2,8 +2,9 @@ import { revalidateTag } from "next/cache";
 import { z } from "zod";
 import { cacheTags } from "@/lib/cache-tags";
 import { ghGraphQL, GithubRequestError } from "@/lib/github";
-import { prisma } from "@/lib/prisma";
 import { getMonthKey, getWeekKey } from "@/lib/utils.server";
+import { db } from "@/prisma/db";
+import { notBanned } from "@/prisma/filters";
 
 const BATCH_SIZE = 5;
 
@@ -170,23 +171,20 @@ function persistUser(userId: string, data: UserData, weekKey: string, monthKey: 
   const weekly = toCounts(data.weekly);
   const monthly = toCounts(data.monthly);
 
-  return prisma.$transaction([
-    prisma.githubStats.upsert({
-      where: { userId },
-      create: { userId, ...allTime },
-      update: allTime,
-    }),
-    prisma.githubStatsSnapshot.upsert({
-      where: { userId_period_periodKey: { userId, period: "WEEKLY", periodKey: weekKey } },
+  return db.transaction(async (tx) => {
+    const { GithubStats, GithubStatsSnapshot } = tx.orm.public;
+    await GithubStats.upsert({ create: { userId, ...allTime }, update: allTime, conflictOn: { userId } });
+    await GithubStatsSnapshot.upsert({
       create: { userId, period: "WEEKLY", periodKey: weekKey, ...weekly },
       update: weekly,
-    }),
-    prisma.githubStatsSnapshot.upsert({
-      where: { userId_period_periodKey: { userId, period: "MONTHLY", periodKey: monthKey } },
+      conflictOn: { userId, period: "WEEKLY", periodKey: weekKey },
+    });
+    await GithubStatsSnapshot.upsert({
       create: { userId, period: "MONTHLY", periodKey: monthKey, ...monthly },
       update: monthly,
-    }),
-  ]);
+      conflictOn: { userId, period: "MONTHLY", periodKey: monthKey },
+    });
+  });
 }
 
 /**
@@ -203,7 +201,9 @@ export async function syncUser(user: SyncUser): Promise<boolean> {
   });
   if (!data.u0) return false;
   // Stamp the row with the last hourly run: getLastSyncTime (the countdown, the API's lastSync) reads updatedAt
-  const lastRun = await prisma.githubStats.findFirst({ orderBy: { updatedAt: "desc" }, select: { updatedAt: true } });
+  const lastRun = await db.orm.public.GithubStats.select("updatedAt")
+    .orderBy((s) => s.updatedAt.desc())
+    .first();
   await persistUser(user.id, data.u0, getWeekKey(), getMonthKey(), lastRun?.updatedAt);
   return true;
 }
@@ -224,9 +224,7 @@ export async function syncLeaderboard(): Promise<{
   const weekRange = getWeekRange(now);
   const monthRange = getMonthRange(now);
 
-  const users = shuffle(
-    await prisma.user.findMany({ where: { banned: false }, select: { id: true, githubUsername: true } }),
-  );
+  const users = shuffle(await db.orm.public.User.where(notBanned).select("id", "githubUsername").all());
 
   let synced = 0;
   const failedUsers: string[] = [];

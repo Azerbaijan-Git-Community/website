@@ -67,7 +67,7 @@ git remote add upstream https://github.com/Azerbaijan-Git-Community/website.git
 pnpm bootstrap # It also includes AI skills
 ```
 
-This installs all dependencies, sets up additional tooling, and generates the Prisma client.
+This installs all dependencies and sets up additional tooling.
 
 ### Run Locally
 

@@ -3,7 +3,7 @@ import { PATCH as setVisible } from "@/app/api/account/blog/posts/[id]/route";
 import { POST as review } from "@/app/api/account/blog/review/route";
 import { DELETE as disconnect, GET as getConnection } from "@/app/api/omicron/connection/route";
 import { sessionHeadersFor } from "@test/auth";
-import { createBlogPost, createOmicronConnection, createUser, testPrisma } from "@test/db";
+import { createBlogPost, createOmicronConnection, createUser, testDb } from "@test/db";
 import { request, routeContext } from "@test/request";
 
 const json = async (userId: string | null, body: unknown, method = "PATCH") => {
@@ -18,7 +18,7 @@ const sendReview = async (userId: string | null, body: unknown) =>
   review(request("/api/account/blog/review", await json(userId, body, "POST")));
 const sendDisconnect = async (userId: string | null) =>
   disconnect(request("/api/omicron/connection", await json(userId, null, "DELETE")));
-const rowOf = (id: string) => testPrisma.blogPost.findUniqueOrThrow({ where: { id } });
+const rowOf = (id: string) => testDb.orm.public.BlogPost.whereUnique({ id }).firstOrThrow();
 
 describe("PATCH /api/account/blog/posts/[id]", () => {
   test("a member can hide and show their own post", async () => {
@@ -26,11 +26,11 @@ describe("PATCH /api/account/blog/posts/[id]", () => {
     const post = await createBlogPost(user.id);
 
     expect((await patch(user.id, post.id, { visible: false })).status).toBe(200);
-    let row = await testPrisma.blogPost.findUniqueOrThrow({ where: { id: post.id } });
+    let row = await testDb.orm.public.BlogPost.whereUnique({ id: post.id }).firstOrThrow();
     expect(row.removedByAuthorAt).toBeInstanceOf(Date);
 
     expect((await patch(user.id, post.id, { visible: true })).status).toBe(200);
-    row = await testPrisma.blogPost.findUniqueOrThrow({ where: { id: post.id } });
+    row = await testDb.orm.public.BlogPost.whereUnique({ id: post.id }).firstOrThrow();
     expect(row.removedByAuthorAt).toBeNull();
   });
 
@@ -73,7 +73,7 @@ describe("POST /api/account/blog/review", () => {
 
     expect((await rowOf(ticked.id)).removedByAuthorAt).toBeNull();
     expect((await rowOf(unticked.id)).removedByAuthorAt).toEqual(hidden);
-    const connection = await testPrisma.omicronConnection.findUniqueOrThrow({ where: { userId: user.id } });
+    const connection = await testDb.orm.public.OmicronConnection.whereUnique({ userId: user.id }).firstOrThrow();
     expect(connection.reviewedAt).toBeInstanceOf(Date);
   });
 
@@ -82,7 +82,7 @@ describe("POST /api/account/blog/review", () => {
     await createOmicronConnection(user.id, { reviewedAt: null });
     const theirs = await createBlogPost((await createUser()).id, { removedByAuthorAt: hidden });
     await sendReview(user.id, { visibleIds: [theirs.id] });
-    const row = await testPrisma.blogPost.findUniqueOrThrow({ where: { id: theirs.id } });
+    const row = await testDb.orm.public.BlogPost.whereUnique({ id: theirs.id }).firstOrThrow();
     expect(row.removedByAuthorAt).toEqual(hidden);
   });
 
@@ -98,15 +98,15 @@ describe("DELETE /api/omicron/connection", () => {
     await createOmicronConnection(user.id);
     await createBlogPost(user.id);
     expect((await sendDisconnect(user.id)).status).toBe(200);
-    expect(await testPrisma.omicronConnection.count()).toBe(0);
-    expect(await testPrisma.blogPost.count()).toBe(0);
+    expect(await testDb.orm.public.OmicronConnection.all()).toHaveLength(0);
+    expect(await testDb.orm.public.BlogPost.all()).toHaveLength(0);
   });
 
   test("a blog-banned member can't, which keeps their Omicron account linked", async () => {
     const user = await createUser({ blogBanned: true });
     await createOmicronConnection(user.id);
     expect((await sendDisconnect(user.id)).status).toBe(403);
-    expect(await testPrisma.omicronConnection.count()).toBe(1);
+    expect(await testDb.orm.public.OmicronConnection.all()).toHaveLength(1);
   });
 
   test("signed-out callers are refused", async () => {

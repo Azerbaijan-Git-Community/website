@@ -1,8 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
 import { revalidateBlogPost } from "@/lib/sync/sync-omicron";
+import { db } from "@/prisma/db";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -14,10 +14,11 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
   if (!body.success) return NextResponse.json({ error: "Expected { removed: boolean }" }, { status: 400 });
 
   const { id } = await ctx.params;
-  const post = await prisma.blogPost.findUnique({ where: { id }, select: { slug: true } });
+  const post = await db.orm.public.BlogPost.whereUnique({ id })
+    .select("slug")
+    .update({ removedByAdminAt: body.data.removed ? new Date() : null });
   if (!post) return NextResponse.json({ error: "Post not found" }, { status: 404 });
 
-  await prisma.blogPost.update({ where: { id }, data: { removedByAdminAt: body.data.removed ? new Date() : null } });
   revalidateBlogPost(post.slug);
   return NextResponse.json({ message: body.data.removed ? "Post removed from the blog." : "Post restored." });
 }

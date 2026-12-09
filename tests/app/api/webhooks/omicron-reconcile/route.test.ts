@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { POST } from "@/app/api/webhooks/omicron-reconcile/route";
-import { createOmicronConnection, createUser, testPrisma } from "@test/db";
+import { createOmicronConnection, createUser, testDb } from "@test/db";
 import { fakeOmicronListing, omicronPost } from "@test/omicron";
 import { request } from "@test/request";
 
@@ -27,6 +27,6 @@ describe("POST /api/webhooks/omicron-reconcile", () => {
       failed: [],
       message: "Reconciled 1 accounts, failed 0",
     });
-    expect(await testPrisma.blogPost.count()).toBe(1);
+    expect(await testDb.orm.public.BlogPost.all()).toHaveLength(1);
   });
 });

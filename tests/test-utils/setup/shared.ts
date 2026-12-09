@@ -13,6 +13,23 @@ vi.mock(import("next/cache"), async (importOriginal) => ({
   updateTag: vi.fn<typeof NextCache.updateTag>(),
 }));
 
+/** Rebuilds a Node-realm value with this VM context's Object, Array and Date. */
+function toVmRealm(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(toVmRealm);
+  if (value instanceof Object) return value;
+  if (Object.prototype.toString.call(value) === "[object Date]") return new Date(Number(value));
+  if (typeof value === "object" && value !== null) {
+    return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, toVmRealm(entry)]));
+  }
+  return value;
+}
+
+// The VM context reuses Node's `structuredClone`, so its copies fail Prisma's `proto === Object.prototype` check.
+const nodeStructuredClone = globalThis.structuredClone;
+globalThis.structuredClone = <T>(value: T, options?: StructuredSerializeOptions): T =>
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  toVmRealm(nodeStructuredClone(value, options)) as T;
+
 // Listen before any test module loads: some clients (e.g. better-auth) capture `fetch` at import time.
 server.listen({ onUnhandledFrame: "error" });
 afterEach(() => server.resetHandlers());

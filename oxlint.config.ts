@@ -1,6 +1,7 @@
 import { defineConfig } from "oxlint";
 
 export default defineConfig({
+  ignorePatterns: ["prisma/migrations", "src/prisma/contract.d.ts"],
   plugins: ["typescript", "nextjs", "unicorn", "import", "jsx-a11y", "react", "react-perf", "vitest"],
   categories: {
     suspicious: "warn",

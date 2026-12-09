@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import Image, { alt, contentType, size } from "@/app/showcase/opengraph-image";
-import { createShowcaseProject, testPrisma } from "@test/db";
+import { createShowcaseProject, testDb } from "@test/db";
 import { readPng, serveRemoteImages } from "@test/og";
 
 describe("showcase OG image", () => {
@@ -21,9 +21,11 @@ describe("showcase OG image", () => {
       repo: "acme/newest",
       createdAt: new Date("2026-04-01T00:00:00Z"),
     });
-    await testPrisma.showcaseProject.update({
-      where: { id: withBanner.id },
-      data: { banner: "https://images.test/banner.png", license: "MIT", language: "Go", languageColor: "#00ADD8" },
+    await testDb.orm.public.ShowcaseProject.whereUnique({ id: withBanner.id }).update({
+      banner: "https://images.test/banner.png",
+      license: "MIT",
+      language: "Go",
+      languageColor: "#00ADD8",
     });
 
     const res = await Image();

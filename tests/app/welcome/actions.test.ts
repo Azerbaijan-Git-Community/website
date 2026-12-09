@@ -3,7 +3,7 @@ import { updateTag } from "next/cache";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { syncMyStats } from "@/app/welcome/actions";
 import { sessionHeadersFor } from "@test/auth";
-import { createAllTimeStats, createOmicronConnection, createUser, testPrisma } from "@test/db";
+import { createAllTimeStats, createOmicronConnection, createUser, testDb } from "@test/db";
 import { fakeGraphQL } from "@test/github";
 import { incomingRequest } from "@test/next-headers";
 
@@ -69,7 +69,7 @@ describe("syncMyStats", () => {
       },
     });
     expect(queries).toHaveLength(1);
-    expect(await testPrisma.githubStats.findUnique({ where: { userId: me.id } })).toMatchObject({ commits: 40 });
+    expect(await testDb.orm.public.GithubStats.whereUnique({ userId: me.id }).first()).toMatchObject({ commits: 40 });
     expect(updateTag).toHaveBeenCalledWith("leaderboard");
   });
 

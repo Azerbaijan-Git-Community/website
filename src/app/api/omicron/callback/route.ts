@@ -9,8 +9,8 @@ import {
   fetchOmicronUsername,
   OMICRON_OAUTH_COOKIE,
 } from "@/lib/omicron";
-import { prisma } from "@/lib/prisma";
 import { reconcileAccount } from "@/lib/sync/sync-omicron";
+import { db } from "@/prisma/db";
 
 function done(error?: "denied" | "expired" | "taken" | "banned" | "failed", fromWelcome = false) {
   const url = new URL("/account/blog", clientEnv.NEXT_PUBLIC_BASE_URL);
@@ -46,10 +46,11 @@ export async function GET(req: NextRequest) {
     const accessToken = await exchangeOmicronCode(code, verifier);
     const username = await fetchOmicronUsername(accessToken);
 
+    const { OmicronConnection, User } = db.orm.public;
     const [linked, existing, user] = await Promise.all([
-      prisma.omicronConnection.findUnique({ where: { origin_username: { origin, username } } }),
-      prisma.omicronConnection.findUnique({ where: { userId } }),
-      prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { blogBanned: true } }),
+      OmicronConnection.whereUnique({ origin, username }).first(),
+      OmicronConnection.whereUnique({ userId }).first(),
+      User.whereUnique({ id: userId }).select("blogBanned").firstOrThrow(),
     ]);
     if (linked && linked.userId !== userId) return finish("taken");
     if (user.blogBanned && existing?.username !== username) return finish("banned");
@@ -57,10 +58,10 @@ export async function GET(req: NextRequest) {
     // The tokens end here: the subscription outlives them, and public reads don't need them.
     const subscription = await createOmicronSubscription(accessToken);
     const fields = { origin, username, subscriptionId: subscription.id, webhookSecret: subscription.secret };
-    const connection = await prisma.omicronConnection.upsert({
-      where: { userId },
+    const connection = await OmicronConnection.upsert({
       create: { userId, ...fields },
       update: fields,
+      conflictOn: { userId },
     });
 
     // The daily reconcile picks this up if it fails, so the member still gets connected.

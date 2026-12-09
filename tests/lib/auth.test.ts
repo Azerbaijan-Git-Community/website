@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { auth } from "@/lib/auth";
 import { sessionHeadersFor } from "@test/auth";
-import { createUser, testPrisma } from "@test/db";
+import { createUser, testDb } from "@test/db";
 
 type GithubProfile = Parameters<NonNullable<typeof auth.options.socialProviders.github.mapProfileToUser>>[0];
 
@@ -59,7 +59,7 @@ describe("sessions", () => {
   test("sessions last 30 days", async () => {
     const user = await createUser();
     await sessionHeadersFor(user.id);
-    const stored = await testPrisma.session.findFirstOrThrow({ where: { userId: user.id } });
+    const stored = await testDb.orm.public.Session.where({ userId: user.id }).firstOrThrow();
     const days = (stored.expiresAt.getTime() - Date.now()) / 86_400_000;
     expect(days).toBeGreaterThan(29.9);
     expect(days).toBeLessThanOrEqual(30);

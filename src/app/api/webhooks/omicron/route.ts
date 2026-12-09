@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { isValidOmicronSignature, OmicronEventSchema, OmicronRequestError } from "@/lib/omicron";
-import { prisma } from "@/lib/prisma";
 import { disconnectOmicron, syncPost } from "@/lib/sync/sync-omicron";
+import { db } from "@/prisma/db";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -13,7 +13,9 @@ export async function POST(req: NextRequest) {
   }
 
   // 410 tells Omicron to end the connection: this is how it learns a member disconnected here.
-  const connection = subscriptionId ? await prisma.omicronConnection.findUnique({ where: { subscriptionId } }) : null;
+  const connection = subscriptionId
+    ? await db.orm.public.OmicronConnection.whereUnique({ subscriptionId }).first()
+    : null;
   if (!connection?.webhookSecret) return NextResponse.json({ error: "Unknown subscription" }, { status: 410 });
 
   if (!isValidOmicronSignature(connection.webhookSecret, req.headers.get("x-omicron-signature"), body)) {

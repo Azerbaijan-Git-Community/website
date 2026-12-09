@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { describe, expect, test } from "vitest";
 import { getAllBlogSlugs, getBlogPost, getBlogPosts } from "@/data/blog/get";
-import { createBlogPost, createUser, testPrisma } from "@test/db";
+import { createBlogPost, createUser, testDb } from "@test/db";
 
 describe.each([
   ["hidden by its author", { removedByAuthorAt: new Date() }, {}],
@@ -105,7 +105,7 @@ describe("getAllBlogSlugs", () => {
     const author = await createUser();
     await createBlogPost(author.id, { slug: "a", createdAt: new Date("2026-01-01T00:00:00Z") });
     await createBlogPost(author.id, { slug: "b", createdAt: new Date("2026-03-01T00:00:00Z") });
-    const b = await testPrisma.blogPost.findUniqueOrThrow({ where: { slug: "b" } });
+    const b = await testDb.orm.public.BlogPost.whereUnique({ slug: "b" }).firstOrThrow();
 
     const slugs = await getAllBlogSlugs();
 

@@ -3,7 +3,7 @@ import { revalidateTag } from "next/cache";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { getLastSyncTime } from "@/data/leaderboard/get";
 import { syncLeaderboard, syncUser } from "@/lib/sync/sync-leaderboard";
-import { createAllTimeStats, createUser, testPrisma } from "@test/db";
+import { createAllTimeStats, createUser, testDb } from "@test/db";
 import { fakeGraphQL, type GraphQLReply } from "@test/github";
 
 type Counts = { commits: number; prs: number; issues: number; reviews: number };
@@ -56,7 +56,7 @@ describe("syncLeaderboard", () => {
 
     await expect(syncLeaderboard()).resolves.toEqual({ synced: 1, failed: 0, total: 1, failedUsers: [] });
 
-    expect(await testPrisma.githubStats.findUniqueOrThrow({ where: { userId: user.id } })).toMatchObject({
+    expect(await testDb.orm.public.GithubStats.whereUnique({ userId: user.id }).firstOrThrow()).toMatchObject({
       commits: 50,
       pullRequests: 40,
       issues: 10,
@@ -64,14 +64,13 @@ describe("syncLeaderboard", () => {
       repositories: 12,
       followers: 7,
     });
-    const snapshots = await testPrisma.githubStatsSnapshot.findMany({
-      where: { userId: user.id },
-      orderBy: { period: "asc" },
-      select: { period: true, periodKey: true, commits: true, pullRequests: true, issues: true, reviews: true },
-    });
+    const snapshots = await testDb.orm.public.GithubStatsSnapshot.where({ userId: user.id })
+      .select("period", "periodKey", "commits", "pullRequests", "issues", "reviews")
+      .orderBy((s) => s.period.asc())
+      .all();
     expect(snapshots).toEqual([
-      { period: "WEEKLY", periodKey: "2026-W29", commits: 1, pullRequests: 1, issues: 0, reviews: 2 },
       { period: "MONTHLY", periodKey: "2026-07", commits: 4, pullRequests: 3, issues: 1, reviews: 5 },
+      { period: "WEEKLY", periodKey: "2026-W29", commits: 1, pullRequests: 1, issues: 0, reviews: 2 },
     ]);
   });
 
@@ -98,7 +97,7 @@ describe("syncLeaderboard", () => {
     await syncLeaderboard();
 
     expect(queries[0]).toContain('from: "2026-07-13T00:00:00.000Z", to: "2026-07-20T00:00:00.000Z"');
-    expect(await testPrisma.githubStatsSnapshot.findFirst({ where: { period: "WEEKLY" } })).toMatchObject({
+    expect(await testDb.orm.public.GithubStatsSnapshot.where({ period: "WEEKLY" }).first()).toMatchObject({
       periodKey: "2026-W29",
     });
   });
@@ -111,9 +110,9 @@ describe("syncLeaderboard", () => {
     fakeGraphQL({ field: "user", resolve: () => githubUser(10) });
     await syncLeaderboard();
 
-    expect(await testPrisma.githubStats.count()).toBe(1);
-    expect(await testPrisma.githubStatsSnapshot.count()).toBe(2);
-    expect((await testPrisma.githubStats.findUniqueOrThrow({ where: { userId: user.id } })).commits).toBe(500);
+    expect(await testDb.orm.public.GithubStats.all()).toHaveLength(1);
+    expect(await testDb.orm.public.GithubStatsSnapshot.all()).toHaveLength(2);
+    expect((await testDb.orm.public.GithubStats.whereUnique({ userId: user.id }).firstOrThrow()).commits).toBe(500);
   });
 
   test("starts a new weekly snapshot when the week rolls over, keeping the old one", async () => {
@@ -124,11 +123,10 @@ describe("syncLeaderboard", () => {
     vi.setSystemTime(new Date("2026-07-20T01:00:00Z"));
     await syncLeaderboard();
 
-    const weeks = await testPrisma.githubStatsSnapshot.findMany({
-      where: { period: "WEEKLY" },
-      select: { periodKey: true },
-      orderBy: { periodKey: "asc" },
-    });
+    const weeks = await testDb.orm.public.GithubStatsSnapshot.where({ period: "WEEKLY" })
+      .select("periodKey")
+      .orderBy((s) => s.periodKey.asc())
+      .all();
     expect(weeks).toEqual([{ periodKey: "2026-W29" }, { periodKey: "2026-W30" }]);
   });
 
@@ -149,7 +147,7 @@ describe("syncLeaderboard", () => {
     const result = await syncLeaderboard();
 
     expect(result).toEqual({ synced: 1, failed: 1, total: 2, failedUsers: ["renamed"] });
-    expect(await testPrisma.githubStats.count()).toBe(1);
+    expect(await testDb.orm.public.GithubStats.all()).toHaveLength(1);
   });
 
   test("treats a payload missing a contributions window as failed", async () => {
@@ -157,7 +155,7 @@ describe("syncLeaderboard", () => {
     fakeGraphQL({ field: "user", resolve: () => ({ ...githubUser(1), monthly: null }) });
 
     await expect(syncLeaderboard()).resolves.toMatchObject({ synced: 0, failedUsers: ["partial"] });
-    expect(await testPrisma.githubStats.count()).toBe(0);
+    expect(await testDb.orm.public.GithubStats.all()).toHaveLength(0);
   });
 
   test("queries users in batches of five", async () => {
@@ -207,8 +205,8 @@ describe("syncLeaderboard", () => {
 
   test("pauses for a minute after every 12 batches to respect GitHub's secondary limit", async () => {
     const logins = Array.from({ length: 61 }, (_, i) => `dev${i}`);
-    await testPrisma.user.createMany({
-      data: logins.map((githubUsername, i) => ({
+    await testDb.orm.public.User.createAndCount(
+      logins.map((githubUsername, i) => ({
         name: githubUsername,
         email: `${githubUsername}@example.com`,
         githubUsername,
@@ -216,7 +214,7 @@ describe("syncLeaderboard", () => {
         image: "https://example.com/a.png",
         role: "user",
       })),
-    });
+    );
     fakeGithubUsers(logins);
     const realSetTimeout = globalThis.setTimeout;
     const pauses: number[] = [];
@@ -258,7 +256,7 @@ describe("syncLeaderboard", () => {
 
     await syncLeaderboard();
 
-    expect(await testPrisma.githubStatsSnapshot.findFirst({ where: { period: "WEEKLY" } })).toMatchObject({
+    expect(await testDb.orm.public.GithubStatsSnapshot.where({ period: "WEEKLY" }).first()).toMatchObject({
       periodKey: "2026-W29",
     });
   });
@@ -269,7 +267,7 @@ describe("syncLeaderboard", () => {
 
     await syncLeaderboard();
 
-    const stats = await testPrisma.githubStats.findUniqueOrThrow({ where: { userId: user.id } });
+    const stats = await testDb.orm.public.GithubStats.whereUnique({ userId: user.id }).firstOrThrow();
     expect(stats.contributions).toBe(200);
   });
 });
@@ -285,9 +283,9 @@ describe("syncUser", () => {
     expect(queries).toHaveLength(1);
     expect(queries[0]).toContain('login: "aysel"');
     expect(queries[0]).not.toContain('login: "other"');
-    expect(await testPrisma.githubStats.findUnique({ where: { userId: me.id } })).toMatchObject({ commits: 50 });
-    expect(await testPrisma.githubStats.findUnique({ where: { userId: other.id } })).toBeNull();
-    expect(await testPrisma.githubStatsSnapshot.count({ where: { userId: me.id } })).toBe(2);
+    expect(await testDb.orm.public.GithubStats.whereUnique({ userId: me.id }).first()).toMatchObject({ commits: 50 });
+    expect(await testDb.orm.public.GithubStats.whereUnique({ userId: other.id }).first()).toBeNull();
+    expect(await testDb.orm.public.GithubStatsSnapshot.where({ userId: me.id }).all()).toHaveLength(2);
   });
 
   test("keeps the last hourly run as the sync time, so the countdown doesn't restart", async () => {
@@ -299,7 +297,9 @@ describe("syncUser", () => {
     await syncUser(me);
 
     expect(await getLastSyncTime()).toEqual(new Date("2026-07-15T11:00:00Z"));
-    expect(await testPrisma.githubStats.findUniqueOrThrow({ where: { userId: me.id } })).toMatchObject({ commits: 50 });
+    expect(await testDb.orm.public.GithubStats.whereUnique({ userId: me.id }).firstOrThrow()).toMatchObject({
+      commits: 50,
+    });
   });
 
   test("gives up at once on a rate limit instead of waiting it out", async () => {
@@ -312,6 +312,6 @@ describe("syncUser", () => {
     await expect(syncUser(me)).resolves.toBe(false);
 
     expect(queries).toHaveLength(1);
-    expect(await testPrisma.githubStats.findUnique({ where: { userId: me.id } })).toBeNull();
+    expect(await testDb.orm.public.GithubStats.whereUnique({ userId: me.id }).first()).toBeNull();
   });
 });

@@ -1,16 +1,25 @@
 import "server-only";
+import { and } from "@prisma/orm-postgres/orm-client";
 import { cacheLife, cacheTag } from "next/cache";
-import type { BlogPostWhereInput } from "@/generated/prisma/models";
 import { cacheTags } from "@/lib/cache-tags";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/prisma/db";
+import { notBanned } from "@/prisma/filters";
+import { hasRelation } from "@/prisma/types";
+
+const posts = db.orm.public.BlogPost;
+const hasAuthor = hasRelation("author");
 
 /** The one definition of what readers may see. Every public reader of blog posts goes through it. */
-export const publicBlogPostWhere = {
-  removedByAuthorAt: null,
-  removedByAdminAt: null,
-  sourceMissingAt: null,
-  author: { banned: false, blogBanned: false },
-} satisfies BlogPostWhereInput;
+export const publicBlogPosts = posts.fragment((all) =>
+  all.where((p) =>
+    and(
+      p.removedByAuthorAt.isNull(),
+      p.removedByAdminAt.isNull(),
+      p.sourceMissingAt.isNull(),
+      p.author.some((a) => and(notBanned(a), a.blogBanned.eq(false))),
+    ),
+  ),
+);
 
 export type BlogPostItem = Awaited<ReturnType<typeof getBlogPosts>>[number];
 
@@ -19,24 +28,13 @@ export async function getBlogPosts() {
   cacheLife("max");
   cacheTag(cacheTags.blog);
 
-  const posts = await prisma.blogPost.findMany({
-    where: publicBlogPostWhere,
-    select: {
-      id: true,
-      slug: true,
-      title: true,
-      description: true,
-      tags: true,
-      coverImage: true,
-      userId: true,
-      readingTime: true,
-      createdAt: true,
-      author: { select: { name: true, image: true } },
-    },
-    orderBy: { createdAt: "desc" },
-  });
-
-  return posts;
+  const rows = await posts
+    .with(publicBlogPosts)
+    .select("id", "slug", "title", "description", "tags", "coverImage", "userId", "readingTime", "createdAt")
+    .include("author", (author) => author.select("name", "image"))
+    .orderBy((p) => p.createdAt.desc())
+    .all();
+  return rows.filter(hasAuthor);
 }
 
 export async function getBlogPost(slug: string) {
@@ -44,18 +42,27 @@ export async function getBlogPost(slug: string) {
   cacheLife("max");
   cacheTag(cacheTags.blogPost(slug));
 
-  return prisma.blogPost.findFirst({
-    where: { slug, ...publicBlogPostWhere },
-    include: { author: { select: { name: true, image: true, githubUsername: true } } },
-    omit: {
-      sourceOrigin: true,
-      sourcePostId: true,
-      sourceUpdatedAt: true,
-      removedByAuthorAt: true,
-      removedByAdminAt: true,
-      sourceMissingAt: true,
-    },
-  });
+  const post = await posts
+    .with(publicBlogPosts)
+    .where({ slug })
+    .select(
+      "id",
+      "slug",
+      "title",
+      "description",
+      "tags",
+      "coverImage",
+      "userId",
+      "contentHtml",
+      "readingTime",
+      "sourceUrl",
+      "aiAssisted",
+      "createdAt",
+      "updatedAt",
+    )
+    .include("author", (author) => author.select("name", "image", "githubUsername"))
+    .first();
+  return post && hasAuthor(post) ? post : null;
 }
 
 export async function getAllBlogSlugs() {
@@ -63,9 +70,9 @@ export async function getAllBlogSlugs() {
   cacheLife("max");
   cacheTag(cacheTags.blog);
 
-  return prisma.blogPost.findMany({
-    where: publicBlogPostWhere,
-    select: { slug: true, updatedAt: true },
-    orderBy: { createdAt: "desc" },
-  });
+  return posts
+    .with(publicBlogPosts)
+    .select("slug", "updatedAt")
+    .orderBy((p) => p.createdAt.desc())
+    .all();
 }

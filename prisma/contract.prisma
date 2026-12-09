@@ -1,0 +1,210 @@
+// use prisma-8
+model User {
+  id                String                @id @onCreate(uuid(7))
+  name              String
+  email             String
+  emailVerified     Boolean               @default(false)
+  githubUsername    String
+  githubId          Int
+  image             String
+  createdAt         temporal.CreatedAt
+  updatedAt         temporal.UpdatedAt
+  role              String?
+  banned            Boolean?              @default(false)
+  banReason         String?
+  banExpires        DateTime?
+  // Off the blog only; `banned` above removes the whole account from the site.
+  blogBanned        Boolean               @default(false)
+  blogBanReason     String?
+  accounts          Account[]
+  blogPosts         BlogPost[]
+  githubStats       GithubStats?
+  omicronConnection OmicronConnection?
+  sessions          Session[]
+  statsSnapshots    GithubStatsSnapshot[]
+
+  @@unique([email], map: "user_email_key")
+  @@unique([githubUsername], map: "user_githubUsername_key")
+  @@unique([githubId], map: "user_githubId_key")
+  @@map("user")
+}
+
+model Account {
+  id                    String             @id @onCreate(uuid(7))
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             temporal.CreatedAt
+  updatedAt             temporal.UpdatedAt
+  user                  User               @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId], map: "account_userId_idx")
+  @@index([accountId, providerId], map: "account_accountId_providerId_idx")
+  @@map("account")
+}
+
+model BlogPost {
+  id                String             @id @onCreate(uuid(7))
+  slug              String
+  title             String
+  description       String
+  tags              String[]           @default([])
+  coverImage        String
+  userId            String
+  /// Sanitized at import, with absolute URLs.
+  contentHtml       String
+  readingTime       Int                @default(0)
+  sourceOrigin      String
+  sourcePostId      String
+  sourceUrl         String
+  sourceUpdatedAt   DateTime
+  aiAssisted        Boolean            @default(false)
+  /// Rows stay when hidden, so a sync can't bring a removed post back.
+  removedByAuthorAt DateTime?
+  removedByAdminAt  DateTime?
+  sourceMissingAt   DateTime?
+  createdAt         temporal.CreatedAt
+  updatedAt         temporal.UpdatedAt
+  author            User               @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([sourceOrigin, sourcePostId], map: "blog_post_sourceOrigin_sourcePostId_key")
+  @@unique([slug], map: "blog_post_slug_key")
+  @@index([createdAt], map: "blog_post_createdAt_idx")
+  @@index([userId], map: "blog_post_userId_idx")
+  @@map("blog_post")
+}
+
+model GithubStats {
+  id            String             @id @onCreate(uuid(7))
+  userId        String
+  commits       Int                @default(0)
+  pullRequests  Int                @default(0)
+  issues        Int                @default(0)
+  reviews       Int                @default(0)
+  repositories  Int                @default(0)
+  contributions Int                @default(0)
+  followers     Int                @default(0)
+  updatedAt     temporal.UpdatedAt
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([userId], map: "github_stats_userId_key")
+  @@index([commits], map: "github_stats_commits_idx")
+  @@index([updatedAt], map: "github_stats_updatedAt_idx")
+  @@map("github_stats")
+}
+
+model GithubStatsSnapshot {
+  id           String             @id @onCreate(uuid(7))
+  userId       String
+  period       SnapshotPeriod
+  periodKey    String
+  commits      Int                @default(0)
+  pullRequests Int                @default(0)
+  issues       Int                @default(0)
+  reviews      Int                @default(0)
+  createdAt    temporal.CreatedAt
+  updatedAt    temporal.UpdatedAt
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade, index: "github_stats_snapshot_userId_period_periodKey_key")
+
+  @@unique([userId, period, periodKey], map: "github_stats_snapshot_userId_period_periodKey_key")
+  @@index([period, periodKey, commits], map: "github_stats_snapshot_period_periodKey_commits_idx")
+  @@map("github_stats_snapshot")
+}
+
+/// A member's linked Omicron account. Kept while they're banned, so the same account can't be
+/// moved to another GitHub login. No subscriptionId means Omicron no longer sends events.
+model OmicronConnection {
+  id             String             @id @onCreate(uuid(7))
+  userId         String
+  origin         String
+  username       String
+  subscriptionId String?
+  webhookSecret  String?
+  reviewedAt     DateTime?
+  lastSyncedAt   DateTime?
+  createdAt      temporal.CreatedAt
+  updatedAt      temporal.UpdatedAt
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([origin, username], map: "omicron_connection_origin_username_key")
+  @@unique([userId], map: "omicron_connection_userId_key")
+  @@unique([subscriptionId], map: "omicron_connection_subscriptionId_key")
+  @@map("omicron_connection")
+}
+
+model RateLimit {
+  id          String             @id @onCreate(uuid(7))
+  key         String
+  count       Int
+  lastRequest BigInt(as: number)
+
+  @@unique([key], map: "rate_limit_key_key")
+  @@map("rate_limit")
+}
+
+model Session {
+  id             String             @id @onCreate(uuid(7))
+  expiresAt      DateTime
+  token          String
+  createdAt      temporal.CreatedAt
+  updatedAt      temporal.UpdatedAt
+  ipAddress      String?
+  userAgent      String?
+  userId         String
+  impersonatedBy String?
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([token], map: "session_token_key")
+  @@index([userId], map: "session_userId_idx")
+  @@index([expiresAt], map: "session_expiresAt_idx")
+  @@map("session")
+}
+
+model ShowcaseProject {
+  id            String             @id @onCreate(uuid(7))
+  repo          String
+  submittedBy   String
+  banner        String?
+  links         String[]           @default([])
+  website       String?
+  createdAt     temporal.CreatedAt
+  stars         Int                @default(0)
+  forks         Int                @default(0)
+  openIssues    Int                @default(0)
+  openPRs       Int                @default(0)
+  description   String?
+  homepageUrl   String?
+  license       String?
+  language      String?
+  languageColor String?
+  fileSha       String
+  updatedAt     temporal.UpdatedAt
+
+  @@unique([repo], map: "showcase_project_repo_key")
+  @@index([createdAt], map: "showcase_project_createdAt_idx")
+  @@map("showcase_project")
+}
+
+model Verification {
+  id         String             @id @onCreate(uuid(7))
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  temporal.CreatedAt
+  updatedAt  temporal.UpdatedAt
+
+  @@index([identifier], map: "verification_identifier_idx")
+  @@map("verification")
+}
+
+enum SnapshotPeriod {
+  WEEKLY
+  MONTHLY
+}

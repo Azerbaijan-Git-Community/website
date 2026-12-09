@@ -4,7 +4,7 @@ import { PATCH as moderatePost } from "@/app/api/admin/blog/posts/[id]/route";
 import { PATCH as moderateUser } from "@/app/api/admin/blog/users/[id]/route";
 import { getBlogPost, getBlogPosts } from "@/data/blog/get";
 import { sessionHeadersFor } from "@test/auth";
-import { createBlogPost, createUser, testPrisma } from "@test/db";
+import { createBlogPost, createUser, testDb } from "@test/db";
 import { request, routeContext } from "@test/request";
 
 const init = async (userId: string | null, body: unknown) => {
@@ -38,7 +38,7 @@ describe("PATCH /api/admin/blog/posts/[id]", () => {
     const target = await createBlogPost(author.id);
     expect((await post(null, target.id, { removed: true })).status).toBe(403);
     expect((await post(author.id, target.id, { removed: true })).status).toBe(403);
-    const row = await testPrisma.blogPost.findUniqueOrThrow({ where: { id: target.id } });
+    const row = await testDb.orm.public.BlogPost.whereUnique({ id: target.id }).firstOrThrow();
     expect(row.removedByAdminAt).toBeNull();
   });
 
@@ -57,7 +57,7 @@ describe("PATCH /api/admin/blog/users/[id]", () => {
 
     expect((await user(boss.id, author.id, { action: "blog-ban", reason: "Spam" })).status).toBe(200);
     expect(await getBlogPosts()).toEqual([]);
-    expect(await testPrisma.user.findUniqueOrThrow({ where: { id: author.id } })).toMatchObject({
+    expect(await testDb.orm.public.User.whereUnique({ id: author.id }).firstOrThrow()).toMatchObject({
       blogBanned: true,
       blogBanReason: "Spam",
       banned: false,
@@ -65,7 +65,7 @@ describe("PATCH /api/admin/blog/users/[id]", () => {
 
     expect((await user(boss.id, author.id, { action: "blog-unban" })).status).toBe(200);
     expect(await getBlogPosts()).toHaveLength(1);
-    expect(await testPrisma.user.findUniqueOrThrow({ where: { id: author.id } })).toMatchObject({
+    expect(await testDb.orm.public.User.whereUnique({ id: author.id }).firstOrThrow()).toMatchObject({
       blogBanned: false,
       blogBanReason: null,
     });
@@ -76,7 +76,7 @@ describe("PATCH /api/admin/blog/users/[id]", () => {
     await createBlogPost(author.id, { slug: "post" });
 
     expect((await user(boss.id, author.id, { action: "ban" })).status).toBe(200);
-    expect(await testPrisma.user.findUniqueOrThrow({ where: { id: author.id } })).toMatchObject({
+    expect(await testDb.orm.public.User.whereUnique({ id: author.id }).firstOrThrow()).toMatchObject({
       banned: true,
       banReason: "Banned by a community admin.",
     });

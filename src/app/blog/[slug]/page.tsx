@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   return {
     title: post.title,
     description: post.description,
-    keywords: post.tags,
+    keywords: [...post.tags],
     // Omicron is where the post lives, so search engines credit it there rather than see a duplicate.
     alternates: { canonical: post.sourceUrl },
     openGraph: {

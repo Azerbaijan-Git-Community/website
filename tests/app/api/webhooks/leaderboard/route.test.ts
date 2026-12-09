@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 import { POST } from "@/app/api/webhooks/leaderboard/route";
-import { createUser, testPrisma } from "@test/db";
+import { createUser, testDb } from "@test/db";
 import { fakeGraphQL } from "@test/github";
 import { request } from "@test/request";
 
@@ -55,7 +55,7 @@ describe("POST /api/webhooks/leaderboard", () => {
       failedUsers: [],
       message: "Synced 1/1 users",
     });
-    expect(await testPrisma.githubStats.count()).toBe(1);
+    expect(await testDb.orm.public.GithubStats.all()).toHaveLength(1);
   });
 
   test("mentions failures in the summary", async () => {

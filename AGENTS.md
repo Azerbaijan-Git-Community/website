@@ -21,19 +21,19 @@ Azerbaijan GitHub Community website — a Next.js 16 app with a landing page and
 ## Commands
 
 - `pnpm dev` — start dev server
-- `pnpm build` — generate Prisma client + Next.js production build
+- `pnpm build` — Next.js production build, then registers the QStash schedules
 - `pnpm check` — Always run this command to check for typechecking, lint, format and tests.
-- `pnpm test` / `pnpm test:watch` — run the Vitest suite once / in watch mode (needs a generated Prisma client)
+- `pnpm test` / `pnpm test:watch` — run the Vitest suite once / in watch mode
 - `pnpm lint` — run Oxlint
 - `pnpm fmt:check` / `pnpm fmt` — check/fix Oxfmt formatting
-- `pnpm prisma:generate` — regenerate Prisma client after schema changes
+- `pnpm prisma contract emit` — regenerate `src/prisma/contract.{json,d.ts}` after changing `prisma/contract.prisma` (see Prisma 8 below)
 
 ### Tests
 
 Vitest (`vitest.config.ts`, React Compiler enabled). `tests/` mirrors `src/` one-to-one (`src/lib/crypto.ts` → `tests/lib/crypto.test.ts`); shared helpers live in `tests/test-utils/` (import via `@test/*`).
 
 - `*.test.ts` run in Node (`vmThreads` pool), `*.test.tsx` in jsdom (`vmThreads` pool: one jsdom per worker, a fresh VM context per file; missing Node globals are added in `tests/test-utils/jsdom-vm-environment.ts`), `opengraph-image.test.ts` under the `react-server` condition.
-- Real dependencies over mocks: each test file gets an in-memory Postgres (PGlite) with the Prisma schema, truncated before every test; outgoing HTTP (GitHub, Upstash, Better Auth Infra) is faked with MSW, and unhandled requests fail the test. Only `next/cache`, `next/headers` and `next/font` are mocked, because they need Next's runtime or compiler.
+- Real dependencies over mocks: each test file gets an in-memory Postgres (PGlite, built once per run by applying `prisma/migrations` and served to the client over `@electric-sql/pglite-socket`), truncated before every test (`tests/test-utils/setup/shared.ts` gives the VM context its own `structuredClone`, without which Prisma rejects its own copies); outgoing HTTP (GitHub, Upstash, Better Auth Infra) is faked with MSW, and unhandled requests fail the test. Only `next/cache`, `next/headers` and `next/font` are mocked, because they need Next's runtime or compiler.
 - Render Server Components (async included) with `renderServer()` and query with `screen`; don't call them as functions, since the React Compiler adds hooks to them.
 - Known bugs are tracked in `BUGS.md`, each with a `test.fails("BUG-xx: …")` asserting the correct behavior. Fixing a bug makes its test fail, so flip it to `test`.
 
@@ -48,7 +48,7 @@ Vitest (`vitest.config.ts`, React Compiler enabled). `tests/` mirrors `src/` one
 
 - **Next.js 16** with React 19, React Compiler enabled, Cache Components enabled, typed routes
 - **Tailwind CSS v4** with plain HTML elements, no component library (design tokens in `src/app/globals.css`)
-- **Prisma 7** with PostgreSQL (via `@prisma/adapter-pg` for connection pooling)
+- **Prisma 8** (`@prisma/orm-postgres`) with PostgreSQL on Supabase
 - **Better-Auth** for GitHub OAuth authentication
 - **Framer Motion** (`motion` package) for animations
 
@@ -58,8 +58,9 @@ Vitest (`vitest.config.ts`, React Compiler enabled). `tests/` mirrors `src/` one
 - `src/components/landing/` — landing page section components
 - `src/components/leaderboard/` — leaderboard UI (podium, table, period/month selectors)
 - `src/data/` — server-side data fetching functions with `"use cache"` and `cacheLife("hours")`
-- `src/lib/` — auth config, Prisma client, env validation (Zod), fonts, action helpers
-- `prisma/schema.prisma` — database schema
+- `src/lib/` — auth config, env validation (Zod), fonts, action helpers
+- `src/prisma/` — the Prisma client (`db.ts`), model types, shared filters and the emitted contract
+- `prisma/contract.prisma` — database contract; `prisma/migrations/` — its migrations
 - `scripts/qstash-schedules.ts` — registers the QStash sync schedules on production builds
 
 ### Data Flow
@@ -72,7 +73,7 @@ Vitest (`vitest.config.ts`, React Compiler enabled). `tests/` mirrors `src/` one
 
 ### Auth
 
-Better-Auth with Prisma adapter. Config in `src/lib/auth.ts`, client in `src/lib/auth-client.ts`. GitHub OAuth maps `profile.login` to a custom `githubUsername` field on User. Sessions stored in DB with 30-day expiry.
+Better-Auth with `prismaAdapter(db)` from `@prisma/orm-better-auth`. Config in `src/lib/auth.ts`, client in `src/lib/auth-client.ts`. GitHub OAuth maps `profile.login` to a custom `githubUsername` field on User. Sessions stored in DB with 30-day expiry.
 
 ### Environment Variables
 
@@ -85,6 +86,15 @@ Data functions use Next.js `"use cache"` directive with `cacheLife("hours")` and
 ### Server Action Results
 
 Use the `ok<T>()` / `err()` helpers from `src/lib/action-helpers.ts` returning a discriminated union `ActionResult<T>`.
+
+### Prisma 8
+
+- The contract is `prisma/contract.prisma`; migrations live in `prisma/migrations/`. After changing the contract run `pnpm prisma contract emit` and commit the emitted `src/prisma/contract.json` and `contract.d.ts` (there is no `prisma generate`). Never format or hand-edit those files or `prisma/migrations/`.
+- The client is `db` in `src/prisma/db.ts`; model types are in `src/prisma/types.ts`. Queries use the ORM (`db.orm.public.Model.where(...).select(...).first()/all()`); read the skill in `node_modules/@prisma/orm-postgres/skills/prisma-8/` before writing them.
+- An `include` with a refinement (`.include("author", (a) => a.select(...))`) is typed nullable even for a required relation; narrow it with `hasRelation` from `src/prisma/types.ts`. Lists come back as `readonly string[]`.
+- Better Auth declares `User.role` and `User.banned` optional, so both are nullable: filter members with `notBanned` from `src/prisma/filters.ts`, which counts null as not banned. `User.image` stays required through `user.additionalFields` in `src/lib/auth.ts`.
+- Schema changes always go through migrations: `pnpm prisma contract emit`, `pnpm prisma migration plan --name <change>`, review its SQL, `pnpm prisma db migrate`, commit `prisma/migrations/`. Never use `prisma db update` or `db init` on the Supabase database; `db migrate` touches the real database, so ask first.
+- After changing Better Auth plugins or fields, check the contract with `pnpx auth@latest check`.
 
 ## Conventions
 

@@ -1,12 +1,18 @@
 import "dotenv/config";
-import { defineConfig, env } from "prisma/config";
+import { defineConfig, postgres17, postgresDriver } from "@prisma/orm-postgres/config";
+import { definePrismaConfig } from "prisma/config";
 
-export default defineConfig({
-  schema: "prisma/schema.prisma",
-  migrations: {
-    path: "prisma/migrations",
-  },
-  datasource: {
-    url: env("DIRECT_URL"),
-  },
+export default definePrismaConfig({
+  orm: defineConfig({
+    contract: {
+      path: "./prisma/contract.prisma",
+      // Supabase runs Postgres 17
+      requiredCapabilities: [...postgres17, ...postgresDriver],
+    },
+    output: "src/prisma",
+    migrations: { dir: "prisma/migrations" },
+    db: {
+      connection: process.env.DIRECT_URL,
+    },
+  }),
 });

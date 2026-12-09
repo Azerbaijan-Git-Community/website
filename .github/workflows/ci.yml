@@ -53,11 +53,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - parallel:
-          - name: Generate Prisma client
-            run: pnpm prisma generate
-          - name: Generate route types
-            run: pnpm next typegen
+      - name: Generate route types
+        run: pnpm next typegen
 
       - name: Checks
         run: pnpm check
@@ -99,13 +96,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - parallel:
-          - name: Set up database
-            run: pnpm prisma db push && pnpm prisma db execute --file prisma/seed.sql
-          - name: Generate Prisma client
-            run: pnpm prisma generate
+      - name: Set up database
+        run: pnpm prisma db migrate && psql "$DATABASE_URL" -f prisma/seed.sql
 
-      # `pnpm build` minus prisma generate (done above) and the QStash sync (no token in CI).
+      # `pnpm build` minus the QStash sync (no token in CI).
       - name: Build
         run: pnpm next build
 
@@ -192,7 +186,7 @@ jobs:
         run: tar -xf next-build.tar
 
       - name: Set up database
-        run: pnpm prisma db push && pnpm prisma db execute --file prisma/seed.sql
+        run: pnpm prisma db migrate && psql "$DATABASE_URL" -f prisma/seed.sql
 
       - name: Run Lighthouse CI
         run: pnpx @lhci/cli@0.15.x autorun --collect.url="http://localhost:3000${{ matrix.page }}"

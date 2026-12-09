@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { POST } from "@/app/api/admin/sync/route";
 import { POST as reconcileWebhook } from "@/app/api/webhooks/omicron-reconcile/route";
 import { sessionHeadersFor } from "@test/auth";
-import { createOmicronConnection, createShowcaseProject, createUser, testPrisma } from "@test/db";
+import { createOmicronConnection, createShowcaseProject, createUser, testDb } from "@test/db";
 import { fakeGraphQL } from "@test/github";
 import { server } from "@test/msw";
 import { incomingRequest } from "@test/next-headers";
@@ -76,7 +76,7 @@ describe("POST /api/admin/sync", () => {
     const res = await sync({ target: "showcase-data" });
 
     await expect(res.json()).resolves.toEqual({ message: "Refreshed GitHub data for 1 projects" });
-    expect((await testPrisma.showcaseProject.findFirstOrThrow()).stars).toBe(99);
+    expect((await testDb.orm.public.ShowcaseProject.firstOrThrow()).stars).toBe(99);
   });
 
   test("triggers the blog reconcile with the cron secret and relays the result", async () => {
@@ -97,7 +97,7 @@ describe("POST /api/admin/sync", () => {
     expect(res.status).toBe(200);
     await expect(res.json()).resolves.toEqual({ message: "Reconciled 1 accounts, failed 0" });
     expect(forwarded?.headers.get("authorization")).toBe("Bearer test-cron-secret");
-    expect(await testPrisma.blogPost.count()).toBe(1);
+    expect(await testDb.orm.public.BlogPost.all()).toHaveLength(1);
   });
 
   test.for([

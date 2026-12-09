@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { POST } from "@/app/api/webhooks/omicron/route";
-import { createBlogPost, createOmicronConnection, createUser, testPrisma } from "@test/db";
+import { createBlogPost, createOmicronConnection, createUser, testDb } from "@test/db";
 import { fakeOmicronPosts, omicronPost, signOmicronBody } from "@test/omicron";
 import { request } from "@test/request";
 
@@ -30,14 +30,14 @@ describe("POST /api/webhooks/omicron", () => {
     fakeOmicronPosts({ "post-1": omicronPost() });
     const res = await signed(event());
     expect(res.status).toBe(200);
-    expect(await testPrisma.blogPost.count()).toBe(1);
+    expect(await testDb.orm.public.BlogPost.all()).toHaveLength(1);
   });
 
   test("a forged signature is refused and fetches nothing", async () => {
     await connected();
     const res = await signed(event(), "sub-a", "wrong-secret");
     expect(res.status).toBe(401);
-    expect(await testPrisma.blogPost.count()).toBe(0);
+    expect(await testDb.orm.public.BlogPost.all()).toHaveLength(0);
   });
 
   test("a missing signature is refused", async () => {
@@ -90,7 +90,7 @@ describe("POST /api/webhooks/omicron", () => {
     await createBlogPost(user.id, { sourcePostId: "post-1" });
     fakeOmicronPosts({});
     expect((await signed(event({ event: "post.deleted" }))).status).toBe(200);
-    const post = await testPrisma.blogPost.findFirstOrThrow();
+    const post = await testDb.orm.public.BlogPost.firstOrThrow();
     expect(post.sourceMissingAt).toBeInstanceOf(Date);
   });
 
@@ -98,7 +98,7 @@ describe("POST /api/webhooks/omicron", () => {
     const user = await connected();
     await createBlogPost(user.id, { sourcePostId: "post-1" });
     expect((await signed(event({ event: "connection.revoked", postId: null }))).status).toBe(200);
-    expect(await testPrisma.omicronConnection.count()).toBe(0);
-    expect(await testPrisma.blogPost.count()).toBe(0);
+    expect(await testDb.orm.public.OmicronConnection.all()).toHaveLength(0);
+    expect(await testDb.orm.public.BlogPost.all()).toHaveLength(0);
   });
 });
