@@ -2,13 +2,12 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup, configure } from "@testing-library/react";
 import { afterEach, beforeEach } from "vitest";
 import { sentinelIdentifyHandlers } from "../better-auth-infra";
-import { resetDb, testPrisma } from "../db";
+import { resetDb, testDb } from "../db";
 import { FakeIntersectionObserver } from "../intersection-observer";
 import { server } from "../msw";
 import "./shared";
 
-// oxlint-disable-next-line typescript/no-unsafe-type-assertion
-(globalThis as unknown as { prisma: typeof testPrisma }).prisma = testPrisma;
+globalThis.prismaDb = testDb;
 
 // Worker threads share the CPU, so give exit animations and async renders more than the 1s default.
 configure({ asyncUtilTimeout: 3000 });

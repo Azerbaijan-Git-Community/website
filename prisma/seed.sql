@@ -1,7 +1,7 @@
 -- Sample data for CI (Lighthouse) and throwaway databases. Safe to run more than once.
--- Run with: pnpm prisma db execute --file prisma/seed.sql
+-- Run with: psql "$DATABASE_URL" -f prisma/seed.sql
 
-INSERT INTO "user" ("id", "name", "email", "emailVerified", "githubUsername", "githubId", "image", "role", "updatedAt")
+INSERT INTO "user" ("id", "name", "email", "emailVerified", "githubUsername", "githubId", "image", "role", "createdAt", "updatedAt")
 SELECT
   'seed-user-' || n,
   'Seed User ' || n,
@@ -11,6 +11,7 @@ SELECT
   900000 + n,
   'https://avatars.githubusercontent.com/u/9919?v=4',
   'user',
+  now(),
   now()
 FROM generate_series(1, 12) AS n
 ON CONFLICT DO NOTHING;
@@ -21,15 +22,15 @@ FROM generate_series(1, 12) AS n
 ON CONFLICT DO NOTHING;
 
 -- Keys match getWeekKey/getMonthKey (ISO week, UTC), so the current periods have data.
-INSERT INTO "github_stats_snapshot" ("id", "userId", "period", "periodKey", "commits", "pullRequests", "issues", "reviews", "updatedAt")
-SELECT 'seed-week-' || n, 'seed-user-' || n, 'WEEKLY'::"SnapshotPeriod", to_char(now() AT TIME ZONE 'UTC', 'IYYY-"W"IW'), 60 - n * 4, 10 - (n / 2), 3, 5, now()
+INSERT INTO "github_stats_snapshot" ("id", "userId", "period", "periodKey", "commits", "pullRequests", "issues", "reviews", "createdAt", "updatedAt")
+SELECT 'seed-week-' || n, 'seed-user-' || n, 'WEEKLY', to_char(now() AT TIME ZONE 'UTC', 'IYYY-"W"IW'), 60 - n * 4, 10 - (n / 2), 3, 5, now(), now()
 FROM generate_series(1, 12) AS n
 UNION ALL
-SELECT 'seed-month-' || n, 'seed-user-' || n, 'MONTHLY'::"SnapshotPeriod", to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM'), 250 - n * 15, 40 - n * 2, 10, 20, now()
+SELECT 'seed-month-' || n, 'seed-user-' || n, 'MONTHLY', to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM'), 250 - n * 15, 40 - n * 2, 10, 20, now(), now()
 FROM generate_series(1, 12) AS n
 ON CONFLICT DO NOTHING;
 
-INSERT INTO "showcase_project" ("id", "repo", "submittedBy", "links", "stars", "forks", "openIssues", "openPRs", "description", "language", "languageColor", "fileSha", "updatedAt")
+INSERT INTO "showcase_project" ("id", "repo", "submittedBy", "links", "stars", "forks", "openIssues", "openPRs", "description", "language", "languageColor", "fileSha", "createdAt", "updatedAt")
 VALUES (
   'seed-showcase-1',
   'Azerbaijan-Git-Community/website',
@@ -39,13 +40,14 @@ VALUES (
   'Azerbaijan GitHub Community website.',
   'TypeScript', '#3178c6',
   'seed',
+  now(),
   now()
 )
 ON CONFLICT DO NOTHING;
 
 -- A real post from githubcommunity.az, so Lighthouse audits realistic content (served at /blog/hello-world).
-INSERT INTO "user" ("id", "name", "email", "emailVerified", "githubUsername", "githubId", "image", "role", "updatedAt")
-VALUES ('nmDjDW2fGHH2xuGCeVNs0TACB4AdCvFl', 'Yusif Aliyev', 'seed-author@example.com', true, 'yusifaliyevpro', 114253515, 'https://avatars.githubusercontent.com/u/114253515?v=4', 'user', now())
+INSERT INTO "user" ("id", "name", "email", "emailVerified", "githubUsername", "githubId", "image", "role", "createdAt", "updatedAt")
+VALUES ('nmDjDW2fGHH2xuGCeVNs0TACB4AdCvFl', 'Yusif Aliyev', 'seed-author@example.com', true, 'yusifaliyevpro', 114253515, 'https://avatars.githubusercontent.com/u/114253515?v=4', 'user', now(), now())
 ON CONFLICT DO NOTHING;
 
 INSERT INTO "blog_post" ("id", "slug", "title", "description", "tags", "coverImage", "userId", "contentHtml", "readingTime", "aiAssisted", "sourceOrigin", "sourcePostId", "sourceUrl", "sourceUpdatedAt", "createdAt", "updatedAt")

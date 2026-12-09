@@ -1,12 +1,12 @@
 import { dash, sentinel } from "@better-auth/infra";
-import { prismaAdapter } from "@better-auth/prisma-adapter";
+import { prismaAdapter } from "@prisma/orm-better-auth";
 import { betterAuth } from "better-auth/minimal";
 import { admin } from "better-auth/plugins";
+import { db } from "@/prisma/db";
 import { serverEnv } from "./env.server";
-import { prisma } from "./prisma";
 
 export const auth = betterAuth({
-  database: prismaAdapter(prisma, { provider: "postgresql" }),
+  database: prismaAdapter(db),
   appName: "Azerbaijan GitHub Community",
   plugins: [
     admin({
@@ -72,6 +72,8 @@ export const auth = betterAuth({
     additionalFields: {
       githubUsername: { type: "string", required: true },
       githubId: { type: "number", required: true },
+      // Better Auth declares it optional; GitHub sign-in always sets it.
+      image: { type: "string", required: true },
     },
   },
 });

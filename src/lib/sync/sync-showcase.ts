@@ -4,7 +4,7 @@ import { z } from "zod";
 import { cacheTags } from "@/lib/cache-tags";
 import { GITHUB_ORG } from "@/lib/constants";
 import { type GhContentEntry, ghBlobText, ghGraphQL, ghJson } from "@/lib/github";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/prisma/db";
 
 const BATCH_SIZE = 50;
 const SHOWCASE_REPO = "showcase";
@@ -146,7 +146,7 @@ export async function syncShowcase(): Promise<{ synced: number; skipped: number;
   const [{ files: allFiles, invalid }, existing] = await Promise.all([
     fetchRegistry(),
     // Load existing SHA map from DB
-    prisma.showcaseProject.findMany({ select: { repo: true, fileSha: true } }),
+    db.orm.public.ShowcaseProject.select("repo", "fileSha").all(),
   ]);
 
   const shaByRepo = new Map(existing.map((p) => [p.repo, p.fileSha]));
@@ -159,8 +159,7 @@ export async function syncShowcase(): Promise<{ synced: number; skipped: number;
     const registryRepos = new Set([...allFiles.map((f) => f.yaml.repo), ...invalid.map((f) => f.repo)]);
     const removedRepos = existing.map((p) => p.repo).filter((repo) => !registryRepos.has(repo));
     if (removedRepos.length > 0) {
-      const result = await prisma.showcaseProject.deleteMany({ where: { repo: { in: removedRepos } } });
-      deleted = result.count;
+      deleted = await db.orm.public.ShowcaseProject.where((p) => p.repo.in(removedRepos)).deleteAndCount();
     }
   }
 
@@ -200,10 +199,10 @@ export async function syncShowcase(): Promise<{ synced: number; skipped: number;
 
         const createdAt = createdAtByRepo.get(project.repo);
 
-        return prisma.showcaseProject.upsert({
-          where: { repo: project.repo },
+        return db.orm.public.ShowcaseProject.upsert({
           create: { repo: project.repo, ...(createdAt ? { createdAt } : {}), ...shared },
-          update: { ...shared },
+          update: shared,
+          conflictOn: { repo: project.repo },
         });
       }),
     );
@@ -224,7 +223,7 @@ export async function syncShowcase(): Promise<{ synced: number; skipped: number;
  * fields (submittedBy, banner, links, website, fileSha) are left untouched.
  */
 export async function syncShowcaseData(): Promise<{ synced: number }> {
-  const projects = await prisma.showcaseProject.findMany({ select: { repo: true } });
+  const projects = await db.orm.public.ShowcaseProject.select("repo").all();
   if (projects.length === 0) {
     return { synced: 0 };
   }
@@ -244,7 +243,9 @@ export async function syncShowcaseData(): Promise<{ synced: number }> {
   });
 
   await Promise.all(
-    resolved.map(({ repo, ghData }) => prisma.showcaseProject.update({ where: { repo }, data: githubFields(ghData) })),
+    resolved.map(({ repo, ghData }) =>
+      db.orm.public.ShowcaseProject.whereUnique({ repo }).update(githubFields(ghData)),
+    ),
   );
 
   revalidateTag(cacheTags.showcase, "max");

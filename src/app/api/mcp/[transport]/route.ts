@@ -162,7 +162,11 @@ const mcpHandler = createMcpHandler(
         outputSchema: blogListOutputSchema,
       },
       safeHandler("get_blog_posts", async () => {
-        const posts = (await getBlogPosts()).map((post) => ({ ...post, createdAt: post.createdAt.toISOString() }));
+        const posts = (await getBlogPosts()).map((post) => ({
+          ...post,
+          tags: [...post.tags],
+          createdAt: post.createdAt.toISOString(),
+        }));
         return jsonResult(blogListOutputSchema, { count: posts.length, posts });
       }),
     );
@@ -184,6 +188,7 @@ const mcpHandler = createMcpHandler(
 
         return jsonResult(BlogPostSchema, {
           ...post,
+          tags: [...post.tags],
           updatedAt: post.updatedAt.toISOString(),
           createdAt: post.createdAt.toISOString(),
         });
@@ -202,6 +207,7 @@ const mcpHandler = createMcpHandler(
       safeHandler("get_showcase_projects", async () => {
         const projects = (await getShowcaseProjects()).map((p) => ({
           ...p,
+          links: [...p.links],
           updatedAt: p.updatedAt.toISOString(),
           createdAt: p.createdAt.toISOString(),
         }));

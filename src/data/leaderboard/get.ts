@@ -1,14 +1,20 @@
 import "server-only";
+import { and } from "@prisma/orm-postgres/orm-client";
 import { cacheLife, cacheTag } from "next/cache";
-import type { Prisma } from "@/generated/prisma/client";
-import type { GithubStatsSnapshotGetPayload } from "@/generated/prisma/models";
 import { cacheTags } from "@/lib/cache-tags";
-import { prisma } from "@/lib/prisma";
 import { getMonthKey, getWeekKey } from "@/lib/utils.server";
+import { db } from "@/prisma/db";
+import { notBanned } from "@/prisma/filters";
+import { type GithubStatsSnapshot, hasRelation, type SnapshotPeriod, type User } from "@/prisma/types";
 
 export type LeaderboardPeriod = "weekly" | "monthly" | "allTime";
 
-export type LeaderboardEntry = GithubStatsSnapshotGetPayload<{ select: typeof entrySelect }>;
+export type LeaderboardEntry = Pick<
+  GithubStatsSnapshot,
+  "userId" | "commits" | "pullRequests" | "issues" | "reviews"
+> & {
+  user: Pick<User, "githubUsername" | "name" | "image">;
+};
 
 export type AllTableData = {
   weekly: LeaderboardEntry[];
@@ -16,16 +22,27 @@ export type AllTableData = {
   monthly: LeaderboardEntry[];
 };
 
-const userSelect = { githubUsername: true, name: true, image: true } satisfies Prisma.UserSelect;
-const entrySelect = {
-  userId: true,
-  commits: true,
-  pullRequests: true,
-  issues: true,
-  reviews: true,
+const { GithubStats, GithubStatsSnapshot: Snapshots } = db.orm.public;
+const userColumns = ["githubUsername", "name", "image"] as const;
+const BOARD_SIZE = 50;
+const hasUser = hasRelation("user");
 
-  user: { select: userSelect },
-} satisfies Prisma.GithubStatsSnapshotSelect;
+/** Non-banned members' rows, ranked by commits and shaped as leaderboard entries. */
+const rankedSnapshots = Snapshots.fragment((rows) =>
+  rows
+    .where((s) => s.user.some(notBanned))
+    .select("userId", "commits", "pullRequests", "issues", "reviews")
+    .include("user", (user) => user.select(...userColumns))
+    .orderBy((s) => s.commits.desc()),
+);
+
+const rankedAllTime = GithubStats.fragment((rows) =>
+  rows
+    .where((s) => s.user.some(notBanned))
+    .select("userId", "commits", "pullRequests", "issues", "reviews")
+    .include("user", (user) => user.select(...userColumns))
+    .orderBy((s) => s.commits.desc()),
+);
 
 export async function getTableData(): Promise<AllTableData> {
   "use cache";
@@ -33,22 +50,12 @@ export async function getTableData(): Promise<AllTableData> {
   cacheTag(cacheTags.leaderboard);
 
   const [weekly, monthly, allTime] = await Promise.all([
-    prisma.githubStatsSnapshot.findMany({
-      where: { period: "WEEKLY", periodKey: getWeekKey(), user: { banned: false } },
-      select: entrySelect,
-      orderBy: { commits: "desc" },
-      take: 50,
-    }),
+    Snapshots.where({ period: "WEEKLY", periodKey: getWeekKey() }).with(rankedSnapshots).limit(BOARD_SIZE).all(),
     getTableDataByMonth(getMonthKey()),
-    prisma.githubStats.findMany({
-      where: { user: { banned: false } },
-      select: entrySelect,
-      orderBy: { commits: "desc" },
-      take: 50,
-    }),
+    GithubStats.with(rankedAllTime).limit(BOARD_SIZE).all(),
   ]);
 
-  return { weekly, allTime, monthly };
+  return { weekly: weekly.filter(hasUser), allTime: allTime.filter(hasUser), monthly };
 }
 
 /** Top 50 contributors for a specific month (`YYYY-MM`), ranked by commits. */
@@ -57,12 +64,11 @@ export async function getTableDataByMonth(monthKey: string): Promise<Leaderboard
   cacheLife("max");
   cacheTag(cacheTags.leaderboard);
 
-  return prisma.githubStatsSnapshot.findMany({
-    where: { period: "MONTHLY", periodKey: monthKey, user: { banned: false } },
-    select: entrySelect,
-    orderBy: { commits: "desc" },
-    take: 50,
-  });
+  const entries = await Snapshots.where({ period: "MONTHLY", periodKey: monthKey })
+    .with(rankedSnapshots)
+    .limit(BOARD_SIZE)
+    .all();
+  return entries.filter(hasUser);
 }
 
 export async function getLastSyncTime(): Promise<Date | null> {
@@ -70,10 +76,9 @@ export async function getLastSyncTime(): Promise<Date | null> {
   cacheLife("max");
   cacheTag(cacheTags.leaderboard);
 
-  const latest = await prisma.githubStats.findFirst({
-    orderBy: { updatedAt: "desc" },
-    select: { updatedAt: true },
-  });
+  const latest = await GithubStats.select("updatedAt")
+    .orderBy((s) => s.updatedAt.desc())
+    .first();
 
   return latest?.updatedAt ?? null;
 }
@@ -84,21 +89,15 @@ export async function getPodiumData(): Promise<Record<string, LeaderboardEntry[]
   cacheTag(cacheTags.leaderboard);
 
   const monthKeys = (
-    await prisma.githubStatsSnapshot.findMany({
-      where: { period: "MONTHLY", user: { banned: false } },
-      select: { periodKey: true },
-      distinct: ["periodKey"],
-    })
+    await Snapshots.where((s) => and(s.period.eq("MONTHLY"), s.user.some(notBanned)))
+      .select("periodKey")
+      .distinct("periodKey")
+      .all()
   ).map((row) => row.periodKey);
 
   const perMonth = await Promise.all(
-    monthKeys.map((periodKey) =>
-      prisma.githubStatsSnapshot.findMany({
-        where: { period: "MONTHLY", periodKey, user: { banned: false } },
-        select: entrySelect,
-        orderBy: { commits: "desc" },
-        take: 3,
-      }),
+    monthKeys.map(async (periodKey) =>
+      (await Snapshots.where({ period: "MONTHLY", periodKey }).with(rankedSnapshots).limit(3).all()).filter(hasUser),
     ),
   );
 
@@ -116,32 +115,35 @@ export type UserRanks = Record<LeaderboardPeriod, BoardRank>;
 async function rankAmong(commits: number | undefined, countAhead: (commits: number) => Promise<number>) {
   if (!commits) return { rank: null, commits: commits ?? 0 };
   const rank = (await countAhead(commits)) + 1;
-  return { rank: rank <= 50 ? rank : null, commits };
+  return { rank: rank <= BOARD_SIZE ? rank : null, commits };
 }
 
 /** Where a member stands on each board; uncached, so it reflects a sync that just happened. */
 export async function getUserRanks(userId: string): Promise<UserRanks> {
-  const notBanned = { user: { banned: false } };
-  const snapshot = (period: "WEEKLY" | "MONTHLY", periodKey: string) =>
-    prisma.githubStatsSnapshot.findUnique({
-      where: { userId_period_periodKey: { userId, period, periodKey } },
-      select: { commits: true },
+  const snapshotRank = async (period: SnapshotPeriod, periodKey: string) => {
+    const snapshot = await Snapshots.whereUnique({ userId, period, periodKey }).select("commits").first();
+    return rankAmong(snapshot?.commits, async (commits) => {
+      const ahead = await Snapshots.where((s) =>
+        and(s.period.eq(period), s.periodKey.eq(periodKey), s.commits.gt(commits), s.user.some(notBanned)),
+      ).aggregate((a) => ({ count: a.count() }));
+      return ahead.count;
     });
-  const snapshotRank = async (period: "WEEKLY" | "MONTHLY", periodKey: string) =>
-    rankAmong((await snapshot(period, periodKey))?.commits, (commits) =>
-      prisma.githubStatsSnapshot.count({ where: { period, periodKey, commits: { gt: commits }, ...notBanned } }),
-    );
+  };
+
+  const allTimeRank = async () => {
+    const stats = await GithubStats.whereUnique({ userId }).select("commits").first();
+    return rankAmong(stats?.commits, async (commits) => {
+      const ahead = await GithubStats.where((s) => and(s.commits.gt(commits), s.user.some(notBanned))).aggregate(
+        (a) => ({ count: a.count() }),
+      );
+      return ahead.count;
+    });
+  };
 
   const [weekly, monthly, allTime] = await Promise.all([
     snapshotRank("WEEKLY", getWeekKey()),
     snapshotRank("MONTHLY", getMonthKey()),
-    prisma.githubStats
-      .findUnique({ where: { userId }, select: { commits: true } })
-      .then((stats) =>
-        rankAmong(stats?.commits, (commits) =>
-          prisma.githubStats.count({ where: { commits: { gt: commits }, ...notBanned } }),
-        ),
-      ),
+    allTimeRank(),
   ]);
   return { weekly, monthly, allTime };
 }

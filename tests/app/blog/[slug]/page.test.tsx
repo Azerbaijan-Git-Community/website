@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { cacheTag } from "next/cache";
 import { describe, expect, test } from "vitest";
 import BlogPostPage, { generateMetadata, generateStaticParams } from "@/app/blog/[slug]/page";
-import { createBlogPost, createUser, testPrisma } from "@test/db";
+import { createBlogPost, createUser, testDb } from "@test/db";
 import { renderServer } from "@test/render-server";
 
 const props = (slug: string) => ({ params: Promise.resolve({ slug }), searchParams: Promise.resolve({}) });
@@ -59,7 +59,7 @@ describe("BlogPostPage", () => {
 
   test("discloses AI assistance", async () => {
     const post = await seedPost();
-    await testPrisma.blogPost.update({ where: { id: post.id }, data: { aiAssisted: true } });
+    await testDb.orm.public.BlogPost.whereUnique({ id: post.id }).update({ aiAssisted: true });
     await renderServer(<BlogPostPage {...props("hello-world")} />);
     expect(screen.getByText("AI-assisted")).toBeInTheDocument();
   });
@@ -151,6 +151,6 @@ describe("generateStaticParams", () => {
     const params = await generateStaticParams();
 
     expect(params.map((p) => p.slug).toSorted()).toEqual(["a", "b"]);
-    expect(params).toHaveLength(await testPrisma.blogPost.count());
+    expect(params).toHaveLength((await testDb.orm.public.BlogPost.all()).length);
   });
 });

@@ -6,8 +6,8 @@ import { getUserRanks } from "@/data/leaderboard/get";
 import { err, ok } from "@/lib/action-helpers";
 import { auth } from "@/lib/auth";
 import { cacheTags } from "@/lib/cache-tags";
-import { prisma } from "@/lib/prisma";
 import { syncUser } from "@/lib/sync/sync-leaderboard";
+import { db } from "@/prisma/db";
 
 /**
  * Sync the signed-in member if they've never been synced, so they're on the leaderboard before the
@@ -18,16 +18,11 @@ export async function syncMyStats() {
     const session = await auth.api.getSession({ headers: await headers() });
     if (!session?.user) return ok({ signedIn: false as const });
 
-    const user = await prisma.user.findUniqueOrThrow({
-      where: { id: session.user.id },
-      select: {
-        id: true,
-        githubUsername: true,
-        banned: true,
-        githubStats: { select: { id: true } },
-        omicronConnection: { select: { username: true, subscriptionId: true } },
-      },
-    });
+    const user = await db.orm.public.User.whereUnique({ id: session.user.id })
+      .select("id", "githubUsername", "banned")
+      .include("githubStats", (stats) => stats.select("id"))
+      .include("omicronConnection", (connection) => connection.select("username", "subscriptionId"))
+      .firstOrThrow();
     if (user.banned) return err("Your account is banned from the leaderboard.");
 
     // A connection without a subscription was ended on Omicron, so it's offered again

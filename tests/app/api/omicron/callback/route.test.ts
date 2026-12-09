@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { GET } from "@/app/api/omicron/callback/route";
 import { sessionHeadersFor } from "@test/auth";
-import { createOmicronConnection, createUser, testPrisma } from "@test/db";
+import { createOmicronConnection, createUser, testDb } from "@test/db";
 import { server } from "@test/msw";
 import { fakeOmicronListing, OMICRON, omicronPost } from "@test/omicron";
 import { request } from "@test/request";
@@ -52,7 +52,7 @@ describe("GET /api/omicron/callback", () => {
     expect(res.headers.get("location")).toBe("http://localhost:3000/account/blog");
     expect(res.cookies.get("omicron_oauth")?.value).toBe("");
     expect(subscribeBody).toEqual({ url: "http://localhost:3000/api/webhooks/omicron" });
-    const connection = await testPrisma.omicronConnection.findUniqueOrThrow({ where: { userId: user.id } });
+    const connection = await testDb.orm.public.OmicronConnection.whereUnique({ userId: user.id }).firstOrThrow();
     expect(connection).toMatchObject({
       origin: "https://omicron.example",
       username: "ada",
@@ -62,7 +62,7 @@ describe("GET /api/omicron/callback", () => {
     });
     expect(JSON.stringify(connection)).not.toContain("omi_at_token");
     // Imported, but nothing is live until the member has been through the review.
-    const post = await testPrisma.blogPost.findFirstOrThrow();
+    const post = await testDb.orm.public.BlogPost.firstOrThrow();
     expect(post.removedByAuthorAt).toBeInstanceOf(Date);
   });
 
@@ -78,7 +78,7 @@ describe("GET /api/omicron/callback", () => {
   ])("%s is refused before anything is exchanged", async (_label, query, cookie) => {
     const user = await createUser();
     expect(errorOf(await callback(user.id, query, cookie))).toBe("expired");
-    expect(await testPrisma.omicronConnection.count()).toBe(0);
+    expect(await testDb.orm.public.OmicronConnection.all()).toHaveLength(0);
   });
 
   test("declining on Omicron's consent page is reported", async () => {
@@ -93,7 +93,7 @@ describe("GET /api/omicron/callback", () => {
     fakeOmicronAuth("ada");
     expect(errorOf(await callback(user.id))).toBe("taken");
     expect(subscribeBody).toBeUndefined();
-    expect(await testPrisma.omicronConnection.count()).toBe(1);
+    expect(await testDb.orm.public.OmicronConnection.all()).toHaveLength(1);
   });
 
   test("a blog-banned member can't link a different account", async () => {
@@ -101,7 +101,7 @@ describe("GET /api/omicron/callback", () => {
     await createOmicronConnection(user.id, { username: "old" });
     fakeOmicronAuth("new");
     expect(errorOf(await callback(user.id))).toBe("banned");
-    const connection = await testPrisma.omicronConnection.findUniqueOrThrow({ where: { userId: user.id } });
+    const connection = await testDb.orm.public.OmicronConnection.whereUnique({ userId: user.id }).firstOrThrow();
     expect(connection.username).toBe("old");
   });
 
@@ -111,7 +111,7 @@ describe("GET /api/omicron/callback", () => {
     fakeOmicronAuth("ada");
     fakeOmicronListing("ada", [[]]);
     await callback(user.id);
-    const connection = await testPrisma.omicronConnection.findUniqueOrThrow({ where: { userId: user.id } });
+    const connection = await testDb.orm.public.OmicronConnection.whereUnique({ userId: user.id }).firstOrThrow();
     expect(connection.subscriptionId).toBe("sub-new");
   });
 
@@ -119,7 +119,7 @@ describe("GET /api/omicron/callback", () => {
     const user = await createUser();
     server.use(http.post(`${OMICRON}/oauth/token`, () => HttpResponse.json({ error: "x" }, { status: 400 })));
     expect(errorOf(await callback(user.id))).toBe("failed");
-    expect(await testPrisma.omicronConnection.count()).toBe(0);
+    expect(await testDb.orm.public.OmicronConnection.all()).toHaveLength(0);
   });
 
   test("a failed first import still connects: the daily reconcile catches up", async () => {
@@ -128,7 +128,7 @@ describe("GET /api/omicron/callback", () => {
     fakeOmicronListing("ada", 503);
     const res = await callback(user.id);
     expect(errorOf(res)).toBeNull();
-    expect(await testPrisma.omicronConnection.count()).toBe(1);
+    expect(await testDb.orm.public.OmicronConnection.all()).toHaveLength(1);
   });
 
   test("sends a member who started from the welcome flow back into it, errors included", async () => {

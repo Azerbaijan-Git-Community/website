@@ -1,11 +1,12 @@
 import "server-only";
+import { and } from "@prisma/orm-postgres/orm-client";
 import { revalidateTag } from "next/cache";
-import type { OmicronConnection } from "@/generated/prisma/client";
 import { cacheTags } from "@/lib/cache-tags";
 import { clientEnv } from "@/lib/env.client";
 import { fetchOmicronAuthorPosts, fetchOmicronPost, type OmicronPost } from "@/lib/omicron";
-import { prisma } from "@/lib/prisma";
 import { prepareImportedHtml } from "@/lib/render-post-html";
+import { db } from "@/prisma/db";
+import type { OmicronConnection } from "@/prisma/types";
 
 const MAX_PAGES = 200;
 const DESCRIPTION_LENGTH = 160;
@@ -24,7 +25,7 @@ const isImportable = (post: OmicronPost, connection: Connection) =>
 
 async function uniqueSlug(post: OmicronPost, connection: Connection) {
   const slug = `${connection.username}-${post.slug ?? post.id}`;
-  const taken = await prisma.blogPost.findUnique({ where: { slug }, select: { id: true } });
+  const taken = await db.orm.public.BlogPost.whereUnique({ slug }).select("id").first();
   return taken ? `${slug}-${post.id.slice(0, 8)}` : slug;
 }
 
@@ -41,10 +42,8 @@ function coverOf(post: OmicronPost, origin: string) {
 /** Writes a post, leaving the removal fields alone so a sync can never restore what someone hid. */
 async function upsertPost(post: OmicronPost, connection: Connection): Promise<string | null> {
   const key = { sourceOrigin: connection.origin, sourcePostId: post.id };
-  const existing = await prisma.blogPost.findUnique({
-    where: { sourceOrigin_sourcePostId: key },
-    select: { slug: true, sourceUpdatedAt: true, sourceMissingAt: true },
-  });
+  const posts = db.orm.public.BlogPost;
+  const existing = await posts.whereUnique(key).select("slug", "sourceUpdatedAt", "sourceMissingAt").first();
   if (existing && !existing.sourceMissingAt && existing.sourceUpdatedAt.getTime() === post.updatedAt.getTime()) {
     return null;
   }
@@ -65,29 +64,26 @@ async function upsertPost(post: OmicronPost, connection: Connection): Promise<st
   };
 
   if (existing) {
-    await prisma.blogPost.update({ where: { sourceOrigin_sourcePostId: key }, data: fields });
+    await posts.whereUnique(key).update(fields);
     return existing.slug;
   }
   const slug = await uniqueSlug(post, connection);
-  await prisma.blogPost.create({
-    data: {
-      ...fields,
-      ...key,
-      slug,
-      createdAt: post.createdAt,
-      // Nothing goes live until the member has been through the review list.
-      removedByAuthorAt: connection.reviewedAt ? null : new Date(),
-    },
+  await posts.create({
+    ...fields,
+    ...key,
+    slug,
+    createdAt: post.createdAt,
+    // Nothing goes live until the member has been through the review list.
+    removedByAuthorAt: connection.reviewedAt ? null : new Date(),
   });
   return slug;
 }
 
 async function markMissing(origin: string, postIds: { sourcePostId: string; slug: string }[]) {
   if (postIds.length === 0) return;
-  await prisma.blogPost.updateMany({
-    where: { sourceOrigin: origin, sourcePostId: { in: postIds.map((post) => post.sourcePostId) } },
-    data: { sourceMissingAt: new Date() },
-  });
+  await db.orm.public.BlogPost.where((p) =>
+    and(p.sourceOrigin.eq(origin), p.sourcePostId.in(postIds.map((post) => post.sourcePostId))),
+  ).updateAndCount({ sourceMissingAt: new Date() });
   for (const post of postIds) revalidateBlogPost(post.slug);
 }
 
@@ -99,10 +95,14 @@ export async function syncPost(connection: Connection, postId: string) {
     if (slug) revalidateBlogPost(slug);
     return;
   }
-  const stored = await prisma.blogPost.findFirst({
-    where: { sourceOrigin: connection.origin, sourcePostId: postId, userId: connection.userId, sourceMissingAt: null },
-    select: { sourcePostId: true, slug: true },
-  });
+  const stored = await db.orm.public.BlogPost.where({
+    sourceOrigin: connection.origin,
+    sourcePostId: postId,
+    userId: connection.userId,
+    sourceMissingAt: null,
+  })
+    .select("sourcePostId", "slug")
+    .first();
   if (stored) await markMissing(connection.origin, [stored]);
 }
 
@@ -127,19 +127,22 @@ export async function reconcileAccount(connection: Connection) {
 
   // A listing cut off by the page cap proves nothing about the posts past it.
   if (cursor) return;
-  const stored = await prisma.blogPost.findMany({
-    where: { sourceOrigin: connection.origin, userId: connection.userId, sourceMissingAt: null },
-    select: { sourcePostId: true, slug: true },
-  });
+  const stored = await db.orm.public.BlogPost.where({
+    sourceOrigin: connection.origin,
+    userId: connection.userId,
+    sourceMissingAt: null,
+  })
+    .select("sourcePostId", "slug")
+    .all();
   await markMissing(
     connection.origin,
     stored.filter((post) => !seen.has(post.sourcePostId)),
   );
-  await prisma.omicronConnection.update({ where: { userId: connection.userId }, data: { lastSyncedAt: new Date() } });
+  await db.orm.public.OmicronConnection.whereUnique({ userId: connection.userId }).update({ lastSyncedAt: new Date() });
 }
 
 export async function reconcileAllAccounts() {
-  const connections = await prisma.omicronConnection.findMany({ where: { subscriptionId: { not: null } } });
+  const connections = await db.orm.public.OmicronConnection.where((c) => c.subscriptionId.isNotNull()).all();
   const failed: string[] = [];
   for (const connection of connections) {
     try {
@@ -157,16 +160,14 @@ export async function reconcileAllAccounts() {
  * the link itself, so their Omicron account can't move to another GitHub login, but it stops receiving.
  */
 export async function disconnectOmicron(userId: string) {
-  const user = await prisma.user.findUnique({ where: { id: userId }, select: { banned: true, blogBanned: true } });
-  const posts = await prisma.blogPost.findMany({ where: { userId }, select: { slug: true } });
+  const { User, BlogPost, OmicronConnection } = db.orm.public;
+  const user = await User.whereUnique({ id: userId }).select("banned", "blogBanned").first();
+  const posts = await BlogPost.where({ userId }).select("slug").all();
   if (user?.banned || user?.blogBanned) {
-    await prisma.omicronConnection.updateMany({
-      where: { userId },
-      data: { subscriptionId: null, webhookSecret: null },
-    });
+    await OmicronConnection.where({ userId }).updateAndCount({ subscriptionId: null, webhookSecret: null });
     return;
   }
-  await prisma.blogPost.deleteMany({ where: { userId, removedByAdminAt: null } });
-  await prisma.omicronConnection.deleteMany({ where: { userId } });
+  await BlogPost.where({ userId, removedByAdminAt: null }).deleteAndCount();
+  await OmicronConnection.where({ userId }).deleteAndCount();
   for (const post of posts) revalidateBlogPost(post.slug);
 }

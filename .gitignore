@@ -45,4 +45,5 @@ next-env.d.ts
 .agents
 .claude
 
-/src/generated/prisma
+/prisma/migrations/**/*.js
+/prisma/migrations/**/*.js.map

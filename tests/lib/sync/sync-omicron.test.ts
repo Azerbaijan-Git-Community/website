@@ -1,7 +1,7 @@
 import { revalidateTag } from "next/cache";
 import { describe, expect, test, vi } from "vitest";
 import { disconnectOmicron, reconcileAccount, reconcileAllAccounts, syncPost } from "@/lib/sync/sync-omicron";
-import { createBlogPost, createOmicronConnection, createUser, testPrisma } from "@test/db";
+import { createBlogPost, createOmicronConnection, createUser, testDb } from "@test/db";
 import { fakeOmicronListing, fakeOmicronPosts, omicronPost } from "@test/omicron";
 
 async function connected(reviewedAt: Date | null = new Date("2026-01-01T00:00:00Z")) {
@@ -10,9 +10,7 @@ async function connected(reviewedAt: Date | null = new Date("2026-01-01T00:00:00
   return { user, connection };
 }
 const stored = (sourcePostId = "post-1") =>
-  testPrisma.blogPost.findUnique({
-    where: { sourceOrigin_sourcePostId: { sourceOrigin: "https://omicron.example", sourcePostId } },
-  });
+  testDb.orm.public.BlogPost.whereUnique({ sourceOrigin: "https://omicron.example", sourcePostId }).first();
 
 describe("syncPost", () => {
   test("imports a post with the fields the blog needs", async () => {
@@ -159,8 +157,8 @@ describe("reconcileAccount", () => {
     const { connection } = await connected();
     fakeOmicronListing("ada", [[omicronPost()], [omicronPost({ id: "post-2", slug: "second" })]]);
     await reconcileAccount(connection);
-    expect(await testPrisma.blogPost.count()).toBe(2);
-    const updated = await testPrisma.omicronConnection.findUniqueOrThrow({ where: { id: connection.id } });
+    expect(await testDb.orm.public.BlogPost.all()).toHaveLength(2);
+    const updated = await testDb.orm.public.OmicronConnection.whereUnique({ id: connection.id }).firstOrThrow();
     expect(updated.lastSyncedAt).toBeInstanceOf(Date);
   });
 
@@ -206,8 +204,8 @@ describe("disconnectOmicron", () => {
     await createBlogPost(user.id, { sourcePostId: "kept", removedByAdminAt: new Date("2026-02-05") });
     await createBlogPost(user.id, { sourcePostId: "gone" });
     await disconnectOmicron(user.id);
-    expect(await testPrisma.omicronConnection.count()).toBe(0);
-    expect((await testPrisma.blogPost.findMany()).map((post) => post.sourcePostId)).toEqual(["kept"]);
+    expect(await testDb.orm.public.OmicronConnection.all()).toHaveLength(0);
+    expect((await testDb.orm.public.BlogPost.all()).map((post) => post.sourcePostId)).toEqual(["kept"]);
   });
 
   test("a banned member keeps the link but stops receiving, so the account can't move to another login", async () => {
@@ -215,8 +213,8 @@ describe("disconnectOmicron", () => {
     await createOmicronConnection(user.id, { username: "ada" });
     await createBlogPost(user.id, { sourcePostId: "post-1" });
     await disconnectOmicron(user.id);
-    const connection = await testPrisma.omicronConnection.findUniqueOrThrow({ where: { userId: user.id } });
+    const connection = await testDb.orm.public.OmicronConnection.whereUnique({ userId: user.id }).firstOrThrow();
     expect(connection).toMatchObject({ username: "ada", subscriptionId: null, webhookSecret: null });
-    expect(await testPrisma.blogPost.count()).toBe(1);
+    expect(await testDb.orm.public.BlogPost.all()).toHaveLength(1);
   });
 });

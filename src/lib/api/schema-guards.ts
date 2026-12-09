@@ -8,9 +8,15 @@ import type { BlogListItemDto, BlogPostDto, LeaderboardEntryDto, ShowcaseProject
 
 type BlogPostDetail = NonNullable<Awaited<ReturnType<typeof getBlogPost>>>;
 
-/** Dates become ISO strings once a payload goes through `JSON.stringify`. */
+/** Dates become ISO strings and readonly lists plain arrays once a payload goes through `JSON.stringify`. */
 type Serialized<T> = {
-  [K in keyof T]: T[K] extends Date ? string : T[K] extends Date | null ? string | null : T[K];
+  [K in keyof T]: T[K] extends Date
+    ? string
+    : T[K] extends Date | null
+      ? string | null
+      : T[K] extends readonly (infer E)[]
+        ? E[]
+        : T[K];
 };
 
 // Errors unless `A` is assignable to `B`; used in both directions per pair to catch drift either way.

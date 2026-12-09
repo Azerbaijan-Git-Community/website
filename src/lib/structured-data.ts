@@ -77,7 +77,7 @@ type BlogPostingInput = {
   title: string;
   description: string;
   coverImage: string;
-  tags: string[];
+  tags: readonly string[];
   createdAt: Date;
   updatedAt: Date;
   author: { name: string; githubUsername: string | null };

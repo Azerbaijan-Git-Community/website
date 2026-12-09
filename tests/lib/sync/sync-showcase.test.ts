@@ -2,7 +2,7 @@ import { HttpResponse } from "msw";
 import { revalidateTag } from "next/cache";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { syncShowcase, syncShowcaseData } from "@/lib/sync/sync-showcase";
-import { createShowcaseProject, testPrisma } from "@test/db";
+import { createShowcaseProject, testDb } from "@test/db";
 import { fakeGraphQL, fakeShowcaseRegistry, type FakeRegistryFile } from "@test/github";
 
 function repoData(stars: number) {
@@ -51,7 +51,7 @@ describe("syncShowcase", () => {
 
     await expect(syncShowcase()).resolves.toEqual({ synced: 1, skipped: 0, deleted: 0, invalid: [] });
 
-    expect(await testPrisma.showcaseProject.findUniqueOrThrow({ where: { repo: "acme/rocket" } })).toMatchObject({
+    expect(await testDb.orm.public.ShowcaseProject.whereUnique({ repo: "acme/rocket" }).firstOrThrow()).toMatchObject({
       submittedBy: "octocat",
       banner: "https://example.com/banner.png",
       links: ["https://www.npmjs.com/package/rocket"],
@@ -76,7 +76,7 @@ describe("syncShowcase", () => {
 
     await syncShowcase();
 
-    expect(await testPrisma.showcaseProject.findUniqueOrThrow({ where: { repo: "acme/minimal" } })).toMatchObject({
+    expect(await testDb.orm.public.ShowcaseProject.whereUnique({ repo: "acme/minimal" }).firstOrThrow()).toMatchObject({
       banner: null,
       links: [],
       website: null,
@@ -91,7 +91,7 @@ describe("syncShowcase", () => {
     await expect(syncShowcase()).resolves.toEqual({ synced: 0, skipped: 1, deleted: 0, invalid: [] });
 
     expect(queries).toHaveLength(0);
-    expect((await testPrisma.showcaseProject.findUniqueOrThrow({ where: { repo: "acme/rocket" } })).stars).toBe(5);
+    expect((await testDb.orm.public.ShowcaseProject.whereUnique({ repo: "acme/rocket" }).firstOrThrow()).stars).toBe(5);
     expect(revalidateTag).not.toHaveBeenCalled();
   });
 
@@ -103,7 +103,7 @@ describe("syncShowcase", () => {
 
     await expect(syncShowcase()).resolves.toEqual({ synced: 1, skipped: 0, deleted: 0, invalid: [] });
 
-    expect(await testPrisma.showcaseProject.findUniqueOrThrow({ where: { repo: "acme/rocket" } })).toMatchObject({
+    expect(await testDb.orm.public.ShowcaseProject.whereUnique({ repo: "acme/rocket" }).firstOrThrow()).toMatchObject({
       id: existing.id,
       createdAt,
       fileSha: "new",
@@ -120,7 +120,7 @@ describe("syncShowcase", () => {
 
     await expect(syncShowcase()).resolves.toEqual({ synced: 0, skipped: 1, deleted: 1, invalid: [] });
 
-    expect((await testPrisma.showcaseProject.findMany()).map((p) => p.repo)).toEqual(["acme/kept"]);
+    expect((await testDb.orm.public.ShowcaseProject.all()).map((p) => p.repo)).toEqual(["acme/kept"]);
     expect(revalidateTag).toHaveBeenCalledWith("showcase", "max");
   });
 
@@ -130,7 +130,7 @@ describe("syncShowcase", () => {
     fakeRepos({});
 
     await expect(syncShowcase()).resolves.toEqual({ synced: 0, skipped: 0, deleted: 0, invalid: [] });
-    expect(await testPrisma.showcaseProject.count()).toBe(1);
+    expect(await testDb.orm.public.ShowcaseProject.all()).toHaveLength(1);
   });
 
   test("skips non-YAML files and reports YAML that fails validation", async () => {
@@ -148,7 +148,7 @@ describe("syncShowcase", () => {
       deleted: 0,
       invalid: ["missing-submitter.yaml", "wrong-type.yaml"],
     });
-    expect((await testPrisma.showcaseProject.findMany()).map((p) => p.repo)).toEqual(["acme/valid"]);
+    expect((await testDb.orm.public.ShowcaseProject.all()).map((p) => p.repo)).toEqual(["acme/valid"]);
     expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('Invalid showcase file "wrong-type.yaml"'));
   });
 
@@ -158,7 +158,7 @@ describe("syncShowcase", () => {
 
     await syncShowcase();
 
-    const projects = await testPrisma.showcaseProject.findMany({ orderBy: { createdAt: "desc" } });
+    const projects = await testDb.orm.public.ShowcaseProject.orderBy((r) => r.createdAt.desc()).all();
     expect(projects.map((p) => p.repo)).toEqual(["acme/a", "acme/b", "acme/c"]);
     const gaps = projects.slice(1).map((p, i) => projects[i].createdAt.getTime() - p.createdAt.getTime());
     expect(gaps).toEqual([10 * 60 * 1000, 10 * 60 * 1000]);
@@ -170,7 +170,7 @@ describe("syncShowcase", () => {
 
     await syncShowcase();
 
-    expect(await testPrisma.showcaseProject.findUniqueOrThrow({ where: { repo: "acme/private" } })).toMatchObject({
+    expect(await testDb.orm.public.ShowcaseProject.whereUnique({ repo: "acme/private" }).firstOrThrow()).toMatchObject({
       stars: 0,
       forks: 0,
       license: null,
@@ -186,7 +186,7 @@ describe("syncShowcase", () => {
     await expect(syncShowcase()).resolves.toMatchObject({ synced: 55 });
 
     expect(queries.map((q) => aliasesIn(q).length).toSorted((a, b) => a - b)).toEqual([5, 50]);
-    const stars = await testPrisma.showcaseProject.findMany({ select: { repo: true, stars: true } });
+    const stars = await testDb.orm.public.ShowcaseProject.select("repo", "stars").all();
     for (const { repo, stars: count } of stars) {
       expect(count).toBe(Number(repo.split("-").at(-1)) * 10);
     }
@@ -203,7 +203,7 @@ describe("syncShowcase", () => {
 
     await expect(syncShowcase()).resolves.toMatchObject({ deleted: 0, invalid: ["acme-rocket.yaml"] });
 
-    expect(await testPrisma.showcaseProject.findUnique({ where: { repo: "acme/rocket" } })).toMatchObject({
+    expect(await testDb.orm.public.ShowcaseProject.whereUnique({ repo: "acme/rocket" }).first()).toMatchObject({
       fileSha: "sha-1",
       stars: 100,
     });
@@ -218,7 +218,7 @@ describe("syncShowcase", () => {
     fakeRepos({ "acme/other": 1 });
 
     await expect(syncShowcase()).resolves.toEqual({ synced: 1, skipped: 0, deleted: 0, invalid: ["acme-rocket.yaml"] });
-    expect(await testPrisma.showcaseProject.count()).toBe(2);
+    expect(await testDb.orm.public.ShowcaseProject.all()).toHaveLength(2);
   });
 
   test("still prunes files deleted upstream alongside an invalid one", async () => {
@@ -231,7 +231,7 @@ describe("syncShowcase", () => {
     fakeRepos({ "acme/other": 1 });
 
     await expect(syncShowcase()).resolves.toMatchObject({ deleted: 1 });
-    const repos = (await testPrisma.showcaseProject.findMany({ orderBy: { repo: "asc" } })).map((p) => p.repo);
+    const repos = (await testDb.orm.public.ShowcaseProject.orderBy((r) => r.repo.asc()).all()).map((p) => p.repo);
     expect(repos).toEqual(["acme/other", "acme/rocket"]);
   });
 
@@ -242,7 +242,7 @@ describe("syncShowcase", () => {
 
     await syncShowcase();
 
-    expect(await testPrisma.showcaseProject.findUniqueOrThrow({ where: { repo: "acme/rocket" } })).toMatchObject({
+    expect(await testDb.orm.public.ShowcaseProject.whereUnique({ repo: "acme/rocket" }).firstOrThrow()).toMatchObject({
       stars: 900,
       website: "https://new.dev",
       fileSha: "sha-2",
@@ -255,28 +255,26 @@ describe("syncShowcase", () => {
 
     await expect(syncShowcase()).resolves.toMatchObject({ synced: 1, invalid: [`${repo.replace("/", "-")}.yaml`] });
 
-    expect((await testPrisma.showcaseProject.findMany()).map((p) => p.repo)).toEqual(["acme/valid"]);
+    expect((await testDb.orm.public.ShowcaseProject.all()).map((p) => p.repo)).toEqual(["acme/valid"]);
   });
 });
 
 describe("syncShowcaseData", () => {
   test("refreshes GitHub fields for every project, leaving registry fields alone", async () => {
-    await testPrisma.showcaseProject.create({
-      data: {
-        repo: "acme/rocket",
-        submittedBy: "octocat",
-        banner: "https://example.com/b.png",
-        links: ["https://crates.io/crates/rocket"],
-        website: "https://rocket.dev",
-        fileSha: "sha-1",
-        stars: 1,
-      },
+    await testDb.orm.public.ShowcaseProject.create({
+      repo: "acme/rocket",
+      submittedBy: "octocat",
+      banner: "https://example.com/b.png",
+      links: ["https://crates.io/crates/rocket"],
+      website: "https://rocket.dev",
+      fileSha: "sha-1",
+      stars: 1,
     });
     fakeRepos({ "acme/rocket": 777 });
 
     await expect(syncShowcaseData()).resolves.toEqual({ synced: 1 });
 
-    expect(await testPrisma.showcaseProject.findUniqueOrThrow({ where: { repo: "acme/rocket" } })).toMatchObject({
+    expect(await testDb.orm.public.ShowcaseProject.whereUnique({ repo: "acme/rocket" }).firstOrThrow()).toMatchObject({
       stars: 777,
       license: "MIT",
       submittedBy: "octocat",
@@ -310,8 +308,10 @@ describe("syncShowcaseData", () => {
 
     await expect(syncShowcaseData()).resolves.toEqual({ synced: 1 });
 
-    expect((await testPrisma.showcaseProject.findUniqueOrThrow({ where: { repo: "acme/rocket" } })).stars).toBe(1500);
-    expect((await testPrisma.showcaseProject.findUniqueOrThrow({ where: { repo: "acme/live" } })).stars).toBe(42);
+    expect((await testDb.orm.public.ShowcaseProject.whereUnique({ repo: "acme/rocket" }).firstOrThrow()).stars).toBe(
+      1500,
+    );
+    expect((await testDb.orm.public.ShowcaseProject.whereUnique({ repo: "acme/live" }).firstOrThrow()).stars).toBe(42);
     expect(console.warn).toHaveBeenCalledWith('No GitHub data for showcase repo "acme/rocket", keeping existing stats');
   });
 });

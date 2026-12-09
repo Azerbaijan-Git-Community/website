@@ -1,17 +1,16 @@
 import { headers } from "next/headers";
 import { OmicronLogo } from "@/components/omicron-logo";
 import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/prisma/db";
 
 /** Only for a signed-in member with no connection. Everyone else sees nothing here. */
 export async function BlogConnectCta() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) return null;
 
-  const connection = await prisma.omicronConnection.findUnique({
-    where: { userId: session.user.id },
-    select: { id: true },
-  });
+  const connection = await db.orm.public.OmicronConnection.whereUnique({ userId: session.user.id })
+    .select("id")
+    .first();
   if (connection) return null;
 
   return (

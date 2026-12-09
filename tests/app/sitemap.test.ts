@@ -1,7 +1,7 @@
 import { cacheTag } from "next/cache";
 import { describe, expect, test } from "vitest";
 import sitemap from "@/app/sitemap";
-import { createBlogPost, createUser, testPrisma } from "@test/db";
+import { createBlogPost, createUser, testDb } from "@test/db";
 
 const BASE = "http://localhost:3000";
 
@@ -15,7 +15,7 @@ describe("sitemap", () => {
     const author = await createUser();
     await createBlogPost(author.id, { slug: "first", createdAt: new Date("2026-01-01T00:00:00Z") });
     await createBlogPost(author.id, { slug: "second", createdAt: new Date("2026-02-01T00:00:00Z") });
-    const second = await testPrisma.blogPost.findUniqueOrThrow({ where: { slug: "second" } });
+    const second = await testDb.orm.public.BlogPost.whereUnique({ slug: "second" }).firstOrThrow();
 
     const posts = (await sitemap()).filter((entry) => entry.url.includes("/blog/"));
 
