@@ -6,7 +6,7 @@ model User {
   emailVerified     Boolean               @default(false)
   githubUsername    String
   githubId          Int
-  image             String
+  image             String?
   createdAt         temporal.CreatedAt
   updatedAt         temporal.UpdatedAt
   role              String?

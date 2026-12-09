@@ -19,6 +19,15 @@ afterEach(() => {
 });
 
 describe("getTableDataByMonth", () => {
+  test("shows the GitHub avatar for a member without an image", async () => {
+    const user = await createUser({ githubId: 4242, image: null });
+    await createSnapshot(user.id, "MONTHLY", "2026-06", { commits: 1 });
+
+    const [entry] = await getTableDataByMonth("2026-06");
+
+    expect(entry.user.image).toBe("https://avatars.githubusercontent.com/u/4242");
+  });
+
   test("ranks the month's contributors by commits with public user fields", async () => {
     const a = await createUser({ githubUsername: "a" });
     const b = await createUser({ githubUsername: "b" });

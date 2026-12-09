@@ -11,3 +11,7 @@ export const hasRelation =
   <K extends string>(key: K) =>
   <T extends Record<K, unknown>>(row: T): row is T & { [P in K]: NonNullable<T[P]> } =>
     row[key] !== null && row[key] !== undefined;
+
+/** Better Auth declares `image` optional; a member without one gets their GitHub avatar, by the id that never changes. */
+export const avatarOf = (user: { image: string | null; githubId: number }) =>
+  user.image ?? `https://avatars.githubusercontent.com/u/${user.githubId}`;

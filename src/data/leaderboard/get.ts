@@ -5,7 +5,7 @@ import { cacheTags } from "@/lib/cache-tags";
 import { getMonthKey, getWeekKey } from "@/lib/utils.server";
 import { db } from "@/prisma/db";
 import { notBanned } from "@/prisma/filters";
-import { type GithubStatsSnapshot, hasRelation, type SnapshotPeriod, type User } from "@/prisma/types";
+import { avatarOf, type GithubStatsSnapshot, hasRelation, type SnapshotPeriod, type User } from "@/prisma/types";
 
 export type LeaderboardPeriod = "weekly" | "monthly" | "allTime";
 
@@ -13,7 +13,7 @@ export type LeaderboardEntry = Pick<
   GithubStatsSnapshot,
   "userId" | "commits" | "pullRequests" | "issues" | "reviews"
 > & {
-  user: Pick<User, "githubUsername" | "name" | "image">;
+  user: Pick<User, "githubUsername" | "name"> & { image: string };
 };
 
 export type AllTableData = {
@@ -23,9 +23,19 @@ export type AllTableData = {
 };
 
 const { GithubStats, GithubStatsSnapshot: Snapshots } = db.orm.public;
-const userColumns = ["githubUsername", "name", "image"] as const;
+const userColumns = ["githubUsername", "githubId", "name", "image"] as const;
 const BOARD_SIZE = 50;
 const hasUser = hasRelation("user");
+
+/** Drops rows without a user (none, the relation is required) and fills in missing avatars. */
+function toEntries<
+  T extends { user: { githubUsername: string; githubId: number; name: string; image: string | null } | null },
+>(rows: readonly T[]) {
+  return rows.filter(hasUser).map(({ user, ...rest }) => ({
+    ...rest,
+    user: { githubUsername: user.githubUsername, name: user.name, image: avatarOf(user) },
+  }));
+}
 
 /** Non-banned members' rows, ranked by commits and shaped as leaderboard entries. */
 const rankedSnapshots = Snapshots.fragment((rows) =>
@@ -55,7 +65,7 @@ export async function getTableData(): Promise<AllTableData> {
     GithubStats.with(rankedAllTime).limit(BOARD_SIZE).all(),
   ]);
 
-  return { weekly: weekly.filter(hasUser), allTime: allTime.filter(hasUser), monthly };
+  return { weekly: toEntries(weekly), allTime: toEntries(allTime), monthly };
 }
 
 /** Top 50 contributors for a specific month (`YYYY-MM`), ranked by commits. */
@@ -68,7 +78,7 @@ export async function getTableDataByMonth(monthKey: string): Promise<Leaderboard
     .with(rankedSnapshots)
     .limit(BOARD_SIZE)
     .all();
-  return entries.filter(hasUser);
+  return toEntries(entries);
 }
 
 export async function getLastSyncTime(): Promise<Date | null> {
@@ -97,7 +107,7 @@ export async function getPodiumData(): Promise<Record<string, LeaderboardEntry[]
 
   const perMonth = await Promise.all(
     monthKeys.map(async (periodKey) =>
-      (await Snapshots.where({ period: "MONTHLY", periodKey }).with(rankedSnapshots).limit(3).all()).filter(hasUser),
+      toEntries(await Snapshots.where({ period: "MONTHLY", periodKey }).with(rankedSnapshots).limit(3).all()),
     ),
   );
 

@@ -31,6 +31,16 @@ describe("getBlogPosts", () => {
     expect(posts[0].author).toEqual({ name: "Aysel", image: author.image });
   });
 
+  test("shows the GitHub avatar for an author without an image", async () => {
+    const author = await createUser({ name: "Aysel", githubId: 4242, image: null });
+    await createBlogPost(author.id, { slug: "post" });
+
+    const [post] = await getBlogPosts();
+
+    expect(post.author).toEqual({ name: "Aysel", image: "https://avatars.githubusercontent.com/u/4242" });
+    expect((await getBlogPost("post"))?.author.image).toBe("https://avatars.githubusercontent.com/u/4242");
+  });
+
   test("omits the body and sync bookkeeping", async () => {
     const author = await createUser();
     await createBlogPost(author.id);

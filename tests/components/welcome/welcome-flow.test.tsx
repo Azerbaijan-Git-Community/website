@@ -19,7 +19,7 @@ vi.mock(import("next/headers"), async (importOriginal) =>
 // The sync screen stays up for at least 1.2s, so results need a longer wait than findBy's default.
 const AFTER_SYNC = { timeout: 4000 };
 
-function serveClientSession(user: { id: string; name: string; image: string } | null) {
+function serveClientSession(user: { id: string; name: string; image: string | null } | null) {
   server.use(
     http.get("http://localhost:3000/api/auth/get-session", () =>
       HttpResponse.json(user ? { user, session: { id: "s1", userId: user.id } } : null),

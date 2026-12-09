@@ -72,8 +72,6 @@ export const auth = betterAuth({
     additionalFields: {
       githubUsername: { type: "string", required: true },
       githubId: { type: "number", required: true },
-      // Better Auth declares it optional; GitHub sign-in always sets it.
-      image: { type: "string", required: true },
     },
   },
 });

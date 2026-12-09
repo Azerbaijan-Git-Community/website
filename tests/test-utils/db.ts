@@ -44,7 +44,7 @@ type UserInput = Partial<{
   name: string;
   githubUsername: string;
   githubId: number;
-  image: string;
+  image: string | null;
   role: string;
   banned: boolean;
   banReason: string | null;
@@ -59,7 +59,7 @@ export function createUser(input: UserInput = {}) {
     email: `${githubUsername}@example.com`,
     githubUsername,
     githubId: input.githubId ?? 1000 + seq,
-    image: input.image ?? `https://avatars.githubusercontent.com/u/${1000 + seq}`,
+    image: input.image === undefined ? `https://avatars.githubusercontent.com/u/${1000 + seq}` : input.image,
     role: input.role ?? "user",
     banned: input.banned ?? false,
     banReason: input.banReason ?? null,

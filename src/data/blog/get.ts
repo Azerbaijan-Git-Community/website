@@ -4,7 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { cacheTags } from "@/lib/cache-tags";
 import { db } from "@/prisma/db";
 import { notBanned } from "@/prisma/filters";
-import { hasRelation } from "@/prisma/types";
+import { avatarOf, hasRelation } from "@/prisma/types";
 
 const posts = db.orm.public.BlogPost;
 const hasAuthor = hasRelation("author");
@@ -31,10 +31,13 @@ export async function getBlogPosts() {
   const rows = await posts
     .with(publicBlogPosts)
     .select("id", "slug", "title", "description", "tags", "coverImage", "userId", "readingTime", "createdAt")
-    .include("author", (author) => author.select("name", "image"))
+    .include("author", (author) => author.select("name", "image", "githubId"))
     .orderBy((p) => p.createdAt.desc())
     .all();
-  return rows.filter(hasAuthor);
+  return rows.filter(hasAuthor).map(({ author, ...post }) => ({
+    ...post,
+    author: { name: author.name, image: avatarOf(author) },
+  }));
 }
 
 export async function getBlogPost(slug: string) {
@@ -60,9 +63,11 @@ export async function getBlogPost(slug: string) {
       "createdAt",
       "updatedAt",
     )
-    .include("author", (author) => author.select("name", "image", "githubUsername"))
+    .include("author", (author) => author.select("name", "image", "githubUsername", "githubId"))
     .first();
-  return post && hasAuthor(post) ? post : null;
+  if (!post || !hasAuthor(post)) return null;
+  const { author } = post;
+  return { ...post, author: { name: author.name, githubUsername: author.githubUsername, image: avatarOf(author) } };
 }
 
 export async function getAllBlogSlugs() {
