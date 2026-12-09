@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@better-auth/infra": "0.4.35",
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server": "2.5.0",
     "@prisma/orm-better-auth": "8.0.0-rc.28",
     "@prisma/orm-postgres": "8.0.0-rc.28",
     "@tailwindcss/typography": "0.5.20",
@@ -55,8 +55,8 @@
   },
   "devDependencies": {
     "@babel/core": "8.1.5",
-    "@electric-sql/pglite": "0.6.2",
-    "@electric-sql/pglite-socket": "0.3.2",
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-socket": "0.3.3",
     "@rolldown/plugin-babel": "0.3.2",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/dom": "10.4.2",
@@ -78,7 +78,7 @@
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "postcss-load-config": "6.0.1",
-    "prisma": "8.0.0-rc.41",
+    "prisma": "8.0.0-rc.42",
     "react-doctor": "0.9.23",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
