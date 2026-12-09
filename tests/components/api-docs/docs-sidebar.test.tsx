@@ -33,7 +33,7 @@ describe("DocsSidebar", () => {
 
   test("observes every section with an offset for the fixed navbar", () => {
     renderWithSections();
-    const [observer] = FakeIntersectionObserver.instances;
+    const observer = FakeIntersectionObserver.instances.at(-1)!;
     expect(observer.rootMargin).toBe("-100px 0px -70% 0px");
     expect(observer.observed.size).toBe(ALL_SECTION_IDS.length);
   });
@@ -70,7 +70,7 @@ describe("DocsSidebar", () => {
 
   test("disconnects the observer on unmount", () => {
     const { unmount } = renderWithSections();
-    const [observer] = FakeIntersectionObserver.instances;
+    const observer = FakeIntersectionObserver.instances.at(-1)!;
     unmount();
     expect(observer.observed.size).toBe(0);
   });

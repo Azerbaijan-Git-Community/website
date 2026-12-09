@@ -19,7 +19,7 @@
     "react-doctor": "react-doctor --verbose"
   },
   "dependencies": {
-    "@better-auth/infra": "0.4.34",
+    "@better-auth/infra": "0.4.35",
     "@modelcontextprotocol/server": "2.4.0",
     "@prisma/orm-better-auth": "8.0.0-rc.28",
     "@prisma/orm-postgres": "8.0.0-rc.28",
@@ -35,7 +35,7 @@
     "hast-util-to-jsx-runtime": "2.3.7",
     "js-yaml": "5.5.1",
     "mcp-handler": "2.5.0",
-    "motion": "14.14.0",
+    "motion": "15.0.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

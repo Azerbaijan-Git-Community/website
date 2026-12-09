@@ -49,5 +49,4 @@ beforeEach(() => resetDb());
 afterEach(() => {
   cleanup();
   document.body.innerHTML = "";
-  FakeIntersectionObserver.instances = [];
 });

@@ -1,5 +1,6 @@
 /** Controllable stand-in for the browser's IntersectionObserver (jsdom has none). */
 export class FakeIntersectionObserver implements IntersectionObserver {
+  // Never cleared: motion caches shared observers for the whole file, and emit() already skips unobserved targets.
   static instances: FakeIntersectionObserver[] = [];
 
   readonly root = null;
