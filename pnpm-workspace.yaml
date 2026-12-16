@@ -13,5 +13,3 @@ allowBuilds:
   msw: true
   sharp: true
   unrs-resolver: true
-minimumReleaseAgeExclude:
-  - msw@3.0.10
