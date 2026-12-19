@@ -10,7 +10,6 @@
 /oxlint.config.ts         @Azerbaijan-Git-Community/cto
 /tsconfig.json            @Azerbaijan-Git-Community/cto
 /pnpm-workspace.yaml      @Azerbaijan-Git-Community/cto
-/postcss.config.ts        @Azerbaijan-Git-Community/cto
 /package.json             @Azerbaijan-Git-Community/cto
 /.gitignore               @Azerbaijan-Git-Community/cto
 /.gitattributes           @Azerbaijan-Git-Community/cto
