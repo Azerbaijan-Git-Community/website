@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@better-auth/infra": "0.4.36",
-    "@modelcontextprotocol/server": "2.5.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "@prisma/orm-better-auth": "8.0.0-rc.29",
     "@prisma/orm-postgres": "8.0.0-rc.29",
     "@tailwindcss/typography": "0.5.20",
@@ -76,11 +76,11 @@
     "msw": "3.0.11",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxlint-tsgolint": "7.1.2000",
     "prisma": "8.0.0-rc.45",
     "react-doctor": "0.9.23",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "devEngines": {

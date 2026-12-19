@@ -10,11 +10,20 @@ const schedules = [
 async function main() {
   const { QSTASH_TOKEN, VERCEL_ENV, NEXT_PUBLIC_BASE_URL, CRON_SECRET } = process.env;
 
-  if (!QSTASH_TOKEN) return console.log("[qstash] QSTASH_TOKEN not set, skipping schedule sync");
-  if (VERCEL_ENV && VERCEL_ENV !== "production") return console.log(`[qstash] ${VERCEL_ENV} build, skipping`);
+  if (!QSTASH_TOKEN) {
+    console.log("[qstash] QSTASH_TOKEN not set, skipping schedule sync");
+    return;
+  }
+  if (VERCEL_ENV && VERCEL_ENV !== "production") {
+    console.log(`[qstash] ${VERCEL_ENV} build, skipping`);
+    return;
+  }
 
   const baseUrl = new URL(NEXT_PUBLIC_BASE_URL);
-  if (["localhost", "127.0.0.1"].includes(baseUrl.hostname)) return console.log("[qstash] local URL, skipping");
+  if (["localhost", "127.0.0.1"].includes(baseUrl.hostname)) {
+    console.log("[qstash] local URL, skipping");
+    return;
+  }
 
   const client = new Client({ baseUrl: "https://qstash-eu-central-1.upstash.io", token: QSTASH_TOKEN });
 

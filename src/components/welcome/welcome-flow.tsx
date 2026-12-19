@@ -168,7 +168,10 @@ export function WelcomeFlow({ image = null }: { image?: string | null }) {
       ]);
       if (ignore) return;
       const data = result?.ok ? result.data : null;
-      if (data && !data.signedIn) return router.replace("/");
+      if (data && !data.signedIn) {
+        router.replace("/");
+        return;
+      }
       if (data) setOmicronUsername(data.omicronUsername);
       setStep(data?.ranks ? { name: "ranks", ranks: data.ranks } : { name: "error" });
     }
