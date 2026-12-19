@@ -244,7 +244,7 @@ export async function syncShowcaseData(): Promise<{ synced: number }> {
 
   await Promise.all(
     resolved.map(({ repo, ghData }) =>
-      db.orm.public.ShowcaseProject.whereUnique({ repo }).update(githubFields(ghData)),
+      db.orm.public.ShowcaseProject.whereUnique({ repo }).updateFirst(githubFields(ghData)),
     ),
   );
 

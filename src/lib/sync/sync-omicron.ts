@@ -64,7 +64,7 @@ async function upsertPost(post: OmicronPost, connection: Connection): Promise<st
   };
 
   if (existing) {
-    await posts.whereUnique(key).update(fields);
+    await posts.whereUnique(key).updateFirst(fields);
     return existing.slug;
   }
   const slug = await uniqueSlug(post, connection);
@@ -138,7 +138,9 @@ export async function reconcileAccount(connection: Connection) {
     connection.origin,
     stored.filter((post) => !seen.has(post.sourcePostId)),
   );
-  await db.orm.public.OmicronConnection.whereUnique({ userId: connection.userId }).update({ lastSyncedAt: new Date() });
+  await db.orm.public.OmicronConnection.whereUnique({ userId: connection.userId }).updateFirst({
+    lastSyncedAt: new Date(),
+  });
 }
 
 export async function reconcileAllAccounts() {

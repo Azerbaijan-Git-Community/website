@@ -21,7 +21,7 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
     return NextResponse.json({ error: "An admin removed this post from the blog." }, { status: 403 });
   }
 
-  await posts.whereUnique({ id }).update({ removedByAuthorAt: body.data.visible ? null : new Date() });
+  await posts.whereUnique({ id }).updateFirst({ removedByAuthorAt: body.data.visible ? null : new Date() });
   revalidateBlogPost(post.slug);
   return NextResponse.json({ message: body.data.visible ? "Post shown on the blog." : "Post hidden from the blog." });
 }

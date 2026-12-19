@@ -34,7 +34,7 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
     await auth.api.unbanUser({ headers: req.headers, body: { userId: id } });
   } else {
     const blogBanned = action === "blog-ban";
-    await User.whereUnique({ id }).update({ blogBanned, blogBanReason: blogBanned ? (reason ?? null) : null });
+    await User.whereUnique({ id }).updateFirst({ blogBanned, blogBanReason: blogBanned ? (reason ?? null) : null });
   }
 
   const posts = await BlogPost.where({ userId: id }).select("slug").all();

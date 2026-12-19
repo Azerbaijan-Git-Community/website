@@ -59,7 +59,7 @@ describe("BlogPostPage", () => {
 
   test("discloses AI assistance", async () => {
     const post = await seedPost();
-    await testDb.orm.public.BlogPost.whereUnique({ id: post.id }).update({ aiAssisted: true });
+    await testDb.orm.public.BlogPost.whereUnique({ id: post.id }).updateFirst({ aiAssisted: true });
     await renderServer(<BlogPostPage {...props("hello-world")} />);
     expect(screen.getByText("AI-assisted")).toBeInTheDocument();
   });

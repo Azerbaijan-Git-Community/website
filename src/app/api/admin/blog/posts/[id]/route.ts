@@ -16,7 +16,7 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
   const { id } = await ctx.params;
   const post = await db.orm.public.BlogPost.whereUnique({ id })
     .select("slug")
-    .update({ removedByAdminAt: body.data.removed ? new Date() : null });
+    .updateFirst({ removedByAdminAt: body.data.removed ? new Date() : null });
   if (!post) return NextResponse.json({ error: "Post not found" }, { status: 404 });
 
   revalidateBlogPost(post.slug);

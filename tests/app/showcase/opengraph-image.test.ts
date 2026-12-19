@@ -21,7 +21,7 @@ describe("showcase OG image", () => {
       repo: "acme/newest",
       createdAt: new Date("2026-04-01T00:00:00Z"),
     });
-    await testDb.orm.public.ShowcaseProject.whereUnique({ id: withBanner.id }).update({
+    await testDb.orm.public.ShowcaseProject.whereUnique({ id: withBanner.id }).updateFirst({
       banner: "https://images.test/banner.png",
       license: "MIT",
       language: "Go",

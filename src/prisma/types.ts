@@ -1,4 +1,4 @@
-import type { Scalars } from "@prisma/orm-postgres/family-contract/types";
+import type { Scalars } from "@prisma/orm-postgres/components/runtime";
 import type { Models } from "./contract.d";
 
 export type User = Scalars<Models.public_User>;

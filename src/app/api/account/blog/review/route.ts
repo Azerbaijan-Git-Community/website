@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
   const posts = await db.orm.public.BlogPost.with(chosen).select("slug").all();
   await db.transaction(async (tx) => {
     await tx.orm.public.BlogPost.with(chosen).updateAndCount({ removedByAuthorAt: null });
-    await tx.orm.public.OmicronConnection.whereUnique({ userId }).update({ reviewedAt: new Date() });
+    await tx.orm.public.OmicronConnection.whereUnique({ userId }).updateFirst({ reviewedAt: new Date() });
   });
   for (const post of posts) revalidateBlogPost(post.slug);
 
