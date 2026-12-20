@@ -46,6 +46,8 @@ export default defineConfig({
     unstubGlobals: true,
     // A file's first test pays its cold imports, which can pass 5s while the projects run in parallel.
     testTimeout: 15_000,
+    // Each worker holds its own Postgres and VM contexts; one per core used 13 GB and was slower.
+    maxWorkers: 4,
     globalSetup: ["./tests/test-utils/global-setup.ts"],
     // Node 25+ exposes a half-configured global localStorage that warns on access; jsdom provides its own.
     execArgv: ["--no-experimental-webstorage"],

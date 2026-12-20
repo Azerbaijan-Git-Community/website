@@ -1,5 +1,5 @@
 import type * as NextCache from "next/cache";
-import { afterAll, afterEach, vi } from "vitest";
+import { afterAll, afterEach, beforeEach, vi } from "vitest";
 import { server } from "../msw";
 
 // `cacheLife`/`cacheTag` throw outside a real Next "use cache" render, and `revalidateTag`/`updateTag`
@@ -12,6 +12,14 @@ vi.mock(import("next/cache"), async (importOriginal) => ({
   revalidateTag: vi.fn<typeof NextCache.revalidateTag>(),
   updateTag: vi.fn<typeof NextCache.updateTag>(),
 }));
+
+// Importing Prisma costs ~0.5s per file, so only files whose code reaches the client start a database.
+// The client itself stays real. After `vi.resetModules()` the running database is kept.
+vi.mock(import("@/prisma/db"), async (importOriginal) => {
+  if (!globalThis.resetTestDb) await import("../db");
+  return importOriginal();
+});
+beforeEach(() => globalThis.resetTestDb?.());
 
 /** Rebuilds a Node-realm value with this VM context's Object, Array and Date. */
 function toVmRealm(value: unknown): unknown {

@@ -25,6 +25,15 @@ export const testDb = postgres({
   poolOptions: { max: 1 },
 });
 
+declare global {
+  /** Set once this file's database is running. */
+  var resetTestDb: typeof resetDb | undefined;
+}
+
+// `src/prisma/db.ts` reuses `globalThis.prismaDb` when present, so app code picks up the PGlite client.
+globalThis.prismaDb = testDb;
+globalThis.resetTestDb = resetDb;
+
 afterAll(async () => {
   await testDb.close();
   await server.stop();

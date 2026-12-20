@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { testDb } from "@test/db";
 
+// The shared setup wraps this module, and `vi.resetModules()` doesn't re-evaluate a wrapped original.
+vi.unmock("@/prisma/db");
+
 afterEach(() => {
   globalThis.prismaDb = testDb;
   vi.resetModules();

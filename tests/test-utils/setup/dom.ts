@@ -1,13 +1,10 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, configure } from "@testing-library/react";
-import { afterEach, beforeEach } from "vitest";
+import { afterEach } from "vitest";
 import { sentinelIdentifyHandlers } from "../better-auth-infra";
-import { resetDb, testDb } from "../db";
 import { FakeIntersectionObserver } from "../intersection-observer";
 import { server } from "../msw";
 import "./shared";
-
-globalThis.prismaDb = testDb;
 
 // Worker threads share the CPU, so give exit animations and async renders more than the 1s default.
 configure({ asyncUtilTimeout: 3000 });
@@ -43,8 +40,6 @@ globalThis.fetch = (input, init) =>
     typeof input === "string" && input.startsWith("/") ? new URL(input, window.location.href) : input,
     init,
   );
-
-beforeEach(() => resetDb());
 
 afterEach(() => {
   cleanup();

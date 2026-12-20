@@ -16,8 +16,16 @@ vi.mock(import("next/headers"), async (importOriginal) =>
   (await import("@test/next-headers")).mockNextHeaders(importOriginal),
 );
 
-// The sync screen stays up for at least 1.2s, so results need a longer wait than findBy's default.
+const MIN_SYNC_MS = 1200;
 const AFTER_SYNC = { timeout: 4000 };
+
+/** Ends the sync screen's minimum time at once; every other timer keeps its delay. */
+function skipMinimumSyncTime() {
+  const realSetTimeout = globalThis.setTimeout;
+  vi.stubGlobal("setTimeout", (callback: () => void, ms?: number, ...args: []) =>
+    realSetTimeout(callback, ms === MIN_SYNC_MS ? 0 : ms, ...args),
+  );
+}
 
 function serveClientSession(user: { id: string; name: string; image: string | null } | null) {
   server.use(
@@ -41,6 +49,7 @@ async function signInWithStats(commits: { weekly: number; monthly: number; allTi
 beforeEach(() => {
   incomingRequest.headers = new Headers();
   sessionStorage.clear();
+  skipMinimumSyncTime();
   // Fresh stats skip GitHub; any GraphQL call would be a bug.
   fakeGraphQL({ field: "user", resolve: () => null, intercept: () => new HttpResponse("unexpected", { status: 500 }) });
 });
@@ -50,6 +59,17 @@ describe("WelcomeFlow", () => {
     await signInWithStats({ weekly: 1, monthly: 1, allTime: 1 });
     renderWithRouter(<WelcomeFlow />);
     expect(screen.getByRole("heading", { name: "Fetching your contributions" })).toBeInTheDocument();
+  });
+
+  test("keeps the fetching state up for at least 1.2s", async () => {
+    vi.unstubAllGlobals();
+    await signInWithStats({ weekly: 1, monthly: 1, allTime: 1 });
+    const start = performance.now();
+    renderWithRouter(<WelcomeFlow />);
+
+    await screen.findByRole("heading", { name: "You're on the leaderboard" }, AFTER_SYNC);
+    // Timers may fire a few ms early.
+    expect(performance.now() - start).toBeGreaterThan(MIN_SYNC_MS - 20);
   });
 
   test("shows the member's rank on each board", async () => {
