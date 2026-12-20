@@ -187,13 +187,13 @@ importers:
     dependencies:
       '@better-auth/infra':
         specifier: 0.4.36
-        version: 0.4.36(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(better-auth@1.7.30(fa1d1cbc7cd773a13c20fa2111d13bc8))(zod@4.6.7)
+        version: 0.4.36(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(better-auth@1.7.31(83f3b486811b5a43e78dc7240f7a8ff9))(zod@4.6.7)
       '@modelcontextprotocol/server':
         specifier: 2.6.0
         version: 2.6.0
       '@prisma/orm-better-auth':
         specifier: 8.0.0-rc.29
-        version: 8.0.0-rc.29(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@prisma/orm-family-sql@8.0.0-rc.29(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(@prisma/orm-toolchain@8.0.0-rc.29(@prisma/cli-engine@0.12.2(@prisma/management-api-sdk@1.119.0)(magicast@0.5.3))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(magicast@0.5.3)(typescript@7.1.2))(typescript@7.1.2))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(@prisma/orm-toolchain@8.0.0-rc.29(@prisma/cli-engine@0.12.2(@prisma/management-api-sdk@1.119.0)(magicast@0.5.3))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(magicast@0.5.3)(typescript@7.1.2))(typescript@7.1.2)
+        version: 8.0.0-rc.29(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@prisma/orm-family-sql@8.0.0-rc.29(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(@prisma/orm-toolchain@8.0.0-rc.29(@prisma/cli-engine@0.12.2(@prisma/management-api-sdk@1.119.0)(magicast@0.5.3))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(magicast@0.5.3)(typescript@7.1.2))(typescript@7.1.2))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(@prisma/orm-toolchain@8.0.0-rc.29(@prisma/cli-engine@0.12.2(@prisma/management-api-sdk@1.119.0)(magicast@0.5.3))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(magicast@0.5.3)(typescript@7.1.2))(typescript@7.1.2)
       '@prisma/orm-postgres':
         specifier: 8.0.0-rc.29
         version: 8.0.0-rc.29(a1ffcf86cc230f071cb8d7effce2bf40)
@@ -211,13 +211,13 @@ importers:
         version: 1.41.1
       '@vercel/analytics':
         specifier: 2.0.1
-        version: 2.0.1(next@16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 2.0.1(next@16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@vercel/speed-insights':
         specifier: 2.1.1
-        version: 2.1.1(next@16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 2.1.1(next@16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       better-auth:
-        specifier: 1.7.30
-        version: 1.7.30(fa1d1cbc7cd773a13c20fa2111d13bc8)
+        specifier: 1.7.31
+        version: 1.7.31(83f3b486811b5a43e78dc7240f7a8ff9)
       dotenv:
         specifier: 18.0.10
         version: 18.0.10
@@ -228,17 +228,17 @@ importers:
         specifier: 2.3.7
         version: 2.3.7
       js-yaml:
-        specifier: 5.6.0
-        version: 5.6.0
+        specifier: 5.6.1
+        version: 5.6.1
       mcp-handler:
         specifier: 2.6.0
-        version: 2.6.0(@modelcontextprotocol/server@2.6.0)(@opentelemetry/api@1.9.1)(next@16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 2.6.0(@modelcontextprotocol/server@2.6.0)(@opentelemetry/api@1.9.1)(next@16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       motion:
         specifier: 15.0.3
         version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next:
         specifier: 16.5.3
-        version: 16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -286,8 +286,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@babel/core':
-        specifier: 8.1.8
-        version: 8.1.8
+        specifier: 8.1.9
+        version: 8.1.9
       '@electric-sql/pglite':
         specifier: 0.6.3
         version: 0.6.3
@@ -296,7 +296,7 @@ importers:
         version: 0.3.4(@electric-sql/pglite-age@0.1.3(@electric-sql/pglite@0.6.3))(@electric-sql/pglite-pg_hashids@0.1.3(@electric-sql/pglite@0.6.3))(@electric-sql/pglite-pg_ivm@0.1.3(@electric-sql/pglite@0.6.3))(@electric-sql/pglite-pg_textsearch@0.1.3(@electric-sql/pglite@0.6.3))(@electric-sql/pglite-pg_uuidv7@0.1.3(@electric-sql/pglite@0.6.3))(@electric-sql/pglite-pgtap@0.1.3(@electric-sql/pglite@0.6.3))(@electric-sql/pglite-pgvector@0.1.3(@electric-sql/pglite@0.6.3))(@electric-sql/pglite@0.6.3)
       '@rolldown/plugin-babel':
         specifier: 0.3.2
-        version: 0.3.2(@babel/core@8.1.8)(@babel/runtime@7.29.7)(rolldown@1.2.16)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
+        version: 0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.7)(rolldown@1.2.16)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
       '@tailwindcss/turbopack':
         specifier: 4.3.5
         version: 4.3.5
@@ -305,7 +305,7 @@ importers:
         version: 10.4.2
       '@testing-library/jest-dom':
         specifier: 8.0.0
-        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))
+        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))
       '@testing-library/react':
         specifier: 16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -332,7 +332,7 @@ importers:
         version: 15.5.13
       '@vitejs/plugin-react':
         specifier: 6.3.1
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.8)(@babel/runtime@7.29.7)(rolldown@1.2.16)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(babel-plugin-react-compiler@1.0.0)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.7)(rolldown@1.2.16)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(babel-plugin-react-compiler@1.0.0)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
       babel-plugin-react-compiler:
         specifier: 1.0.0
         version: 1.0.0
@@ -343,8 +343,8 @@ importers:
         specifier: 31.3.0
         version: 31.3.0(@noble/hashes@2.2.0)
       msw:
-        specifier: 3.0.11
-        version: 3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
+        specifier: 3.0.12
+        version: 3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
       oxfmt:
         specifier: 0.83.0
         version: 0.83.0
@@ -368,7 +368,7 @@ importers:
         version: 7.1.2
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
 
 packages:
 
@@ -436,16 +436,16 @@ packages:
     resolution: {integrity: sha512-RgHBCvtjbOK2gXSNBNIkNoEc9qoVEtau3hj8gEqKQuL3HZAibKarWFEI3Lfm6EYKkLalOh8eSrj9b+ch9H/VBA==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/core@8.1.8':
-    resolution: {integrity: sha512-OjxntTfWAy184nySj9rZPkN3XqW2VAN9E9r1dvla61+HMUiPMlOrl8mN59i22MoFAVooE20rnZrezM8JGpI2mA==}
+  '@babel/core@8.1.9':
+    resolution: {integrity: sha512-O6KiOenOU86KVgv+93zq8QKLvg1pljxWHMApSi2wdWC7ZV4Mgt/v7htasbYWsBh4OMLCNVQqgJX5ALYl93l68g==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
   '@babel/generator@7.29.7':
     resolution: {integrity: sha512-DkXD5OJQaAQIdZ1bt3UZdEnHAn9Imd3IVBdX03UFe+ony9Ojw5pzr9YVKGDY1jt+Gcn/FnGkNf8r+Vj5NOJWtQ==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/generator@8.1.8':
-    resolution: {integrity: sha512-cc0SiuGKgdSOW4Mi8RUg2Z7LOwP+ZF+eBKb4C1gfHH+GPxYNLdyV6rjnDycX/t7pcaf08WUxFaUgPxOUc8TEKg==}
+  '@babel/generator@8.1.9':
+    resolution: {integrity: sha512-Xifz+mfkJT1FhZ2H5UhimkjQ1vn97uJPaKWL5UQcm7EIHFzIOiO39xuhjAS58oe/nT0xvNs96+B2rbuQ/Ydiqg==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
   '@babel/helper-compilation-targets@7.29.7':
@@ -511,8 +511,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  '@babel/parser@8.1.8':
-    resolution: {integrity: sha512-vkFZwndN5f1M+pAPAYVqZo8G00Sc4UA3YnHfPbv5yKAgyPq6PwmDnX/W16/7cW3/p52EF1S6aoh+Ex8oSEGo3w==}
+  '@babel/parser@8.1.9':
+    resolution: {integrity: sha512-TzWdWYNtpmAFzJ/CVivK0FpOSUuh0DpYrPYFPp7jFv3TzNEmPJwLDtPXLx/4owCcQPQTdvIFJDRIl6Xpf5fmXw==}
     engines: {node: ^22.18.0 || >=24.11.0}
     hasBin: true
 
@@ -544,8 +544,8 @@ packages:
     resolution: {integrity: sha512-w3mTVpalNxUkJYefGAdlRZv+58cxy/DbyR1/78a98hZosWRkGxWGy4Kj4kuMxB0N25vOrKo26G1TU4N+43Loqw==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@better-auth/core@1.7.30':
-    resolution: {integrity: sha512-Pt9k3Ovf23BTkBIJWmcC0DQtnE+5tkL6Tw5mIRCBQcd3qEos+Bfac23FYYlRM+vN3h8T3Fk6vuAuUGdInPNV/w==}
+  '@better-auth/core@1.7.31':
+    resolution: {integrity: sha512-CaviFqhCgLB4gBqxFMwE41nxh1AULmtCaddDyZsppAGMm0NDYiLVIQNoLpN80X8qO9CfXheEZth4t1PCX0LAVg==}
     peerDependencies:
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       '@better-fetch/fetch': 1.3.3
@@ -558,10 +558,10 @@ packages:
       '@opentelemetry/api':
         optional: true
 
-  '@better-auth/drizzle-adapter@1.7.30':
-    resolution: {integrity: sha512-aj59o3KfdnzlgFpoCEg0cgLTCqxq0o5i9YGhjMb4d9csvCCxmIzO/4KA22d+qYtk4bFraFE4nscRQg1pcKbtWA==}
+  '@better-auth/drizzle-adapter@1.7.31':
+    resolution: {integrity: sha512-UyqcnIVP2lFqMxKsCJBjs0KWYiVhXu7pF6iYBHdVgn2r5ID9CizpOhf5IciMncph+rGkLrl/w33wNPWiLaSxwg==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       drizzle-orm: ^0.45.2 || >=1.0.0-rc.1 <2.0.0
     peerDependenciesMeta:
@@ -591,36 +591,36 @@ packages:
       react-native:
         optional: true
 
-  '@better-auth/kysely-adapter@1.7.30':
-    resolution: {integrity: sha512-Nu/wJ0cWyzm6XNwlEJnyS8JkabwDGz5QAdXsxYcN3pUWZYYSLYI5pmeVpn32DS+0NTieachiaHYHNTQk9SjaMA==}
+  '@better-auth/kysely-adapter@1.7.31':
+    resolution: {integrity: sha512-n4W1oA5781PsQ4bIn2GFDENYDRUVIG4J31NGiQzYUvsWRhoobFXyJD6y1/KcIi0GYPp+9DTSfYJATavTawgATw==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       kysely: ^0.28.17 || ^0.29.0
     peerDependenciesMeta:
       kysely:
         optional: true
 
-  '@better-auth/memory-adapter@1.7.30':
-    resolution: {integrity: sha512-0I1KKw0nISSo0W8lwMPdZf8dv13vQ1AKlwpwoB+1L6UOBG5YjXjD1blePFNB9KGYDQ+FqS1Xt9xHIG5QtrbcUg==}
+  '@better-auth/memory-adapter@1.7.31':
+    resolution: {integrity: sha512-G21P3oW3WPKsPnA+gMWWWuRTUYPuq/gG6R2/ih24I0dJuXQ3Gy6MRG5N4owez2zEMXcHPBuFo8Ci9Ij8ltwgKA==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
 
-  '@better-auth/mongo-adapter@1.7.30':
-    resolution: {integrity: sha512-ShSBIT0PtmjMql4HWtGB/QhwE16eF9fRb3bqXz7gCf5nHIh1Qd5Vq+NotMiHWP7m8Mdqy67ftUHcw2bi69MQ6w==}
+  '@better-auth/mongo-adapter@1.7.31':
+    resolution: {integrity: sha512-n+/2quaeF/4Y6Zl9ydxnZ9IShBafnZxjYJ+FJTvd6IF6L8ZWB7NJoomc5gjdglYqunNEjRoKScPSyCZ4DJLlwg==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       mongodb: ^6.0.0 || ^7.0.0
     peerDependenciesMeta:
       mongodb:
         optional: true
 
-  '@better-auth/prisma-adapter@1.7.30':
-    resolution: {integrity: sha512-PwdWdJrhe51dH5SX1h0LvLVMao9IXEfeXhGGCGmEk9cOTC9wCUT/N16xditxFDSnehkFIJoeyoy3dj3HFu2FwQ==}
+  '@better-auth/prisma-adapter@1.7.31':
+    resolution: {integrity: sha512-1t5hg4R6ALmtk905vUSdW/L/scPONvFDpZ+Cq5TEIhNu3U/FGlhfD5TSOdD+IoYuRr9pSr7FgEKbllLbg/q3OQ==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       '@prisma/client': ^5.0.0 || ^6.0.0 || ^7.0.0
       prisma: ^5.0.0 || ^6.0.0 || ^7.0.0
@@ -630,18 +630,18 @@ packages:
       prisma:
         optional: true
 
-  '@better-auth/telemetry@1.7.30':
-    resolution: {integrity: sha512-lTHM9/lDjzJ8qXgYH6TxcrPJ0yPKOZuQxFwNjTt7aaKi6iv4yP7szc/tHycswieg+ePhiSjBkqmzJLI5QbGllA==}
+  '@better-auth/telemetry@1.7.31':
+    resolution: {integrity: sha512-FF3sZjJpBwfU7WQTHpfuvFLALz1Z3H6jvH+heqkwXWQQ8EoLDxJ6Xcw1hyeOkQ4skhvTfqWAMq34CZOQqG0WRQ==}
     peerDependencies:
-      '@better-auth/core': ^1.7.30
+      '@better-auth/core': ^1.7.31
       '@better-auth/utils': ^0.4.2 || ^0.5.0
       '@better-fetch/fetch': 1.3.3
 
   '@better-auth/utils@0.5.1':
     resolution: {integrity: sha512-WETqw5vQ52uQ/xwWR4E8rTgT6fDEr/wnS+otDNkBCa/69281FCF32OKDdQUcahMCnjsvqXBNiEvAQHFB0EVRRg==}
 
-  '@better-auth/utils@0.5.2':
-    resolution: {integrity: sha512-EGmQ2H+kKxmGoCZdRJTwQXQfTxN7N8x+ILYxRv42EscBNtHIyvSTRzeB/8GNfq26O3AK0ypqGhLc2cVQAyw7og==}
+  '@better-auth/utils@0.5.3':
+    resolution: {integrity: sha512-UnfEmnnjA7guhVS3Z4R4y1yOA1AZPoST/4W/BVTSQK3cEjnnmh7QEStC7cGMkV2J3jRS1EoyfnnohzatpC/nTw==}
 
   '@better-fetch/fetch@1.3.3':
     resolution: {integrity: sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg==}
@@ -3254,8 +3254,8 @@ packages:
   bcp-47@3.0.1:
     resolution: {integrity: sha512-yQfnwU37ZGoP8z+g4rKCp9JtsrFWlWxI3xJXo/M47HX5YBibBzFjlYUUho7gtaOdZ+mtEqEpbJbw68nI6WoKqA==}
 
-  better-auth@1.7.30:
-    resolution: {integrity: sha512-bUt7ZTJzSMkfWRclG1BQavhI4JQnPyucsnL35e27se8n6hUcr7j08oZ7bO4jiT7A58D/4iQLF0d4+u2i/0ifeA==}
+  better-auth@1.7.31:
+    resolution: {integrity: sha512-TfrkmNSNjK+EqOr3yyul66CpYbuNo9mjQdjcZLkbwKugdgWQTX8v39QOpSrL/awmMGgFJ5K8P+qPZumqv8qR6g==}
     peerDependencies:
       '@lynx-js/react': '*'
       '@prisma/client': ^5.0.0 || ^6.0.0 || ^7.0.0
@@ -4014,8 +4014,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@5.6.0:
-    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
+  js-yaml@5.6.1:
+    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
     hasBin: true
 
   jsdom@31.3.0:
@@ -4342,8 +4342,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  msw@3.0.11:
-    resolution: {integrity: sha512-+GcjqNEEo8Z1v6xtGI1+4b8zMmqBjb8najJKKfqXSRHn08uuwVrSdls3R/K9at0JGASzkahJ08n6b3irThS+BA==}
+  msw@3.0.12:
+    resolution: {integrity: sha512-GzSeNZMpgbo52yi4cthsRtrUdUlHKluJYk48rzGmCzckZgTtFB6SWzupa4zyOdEx8DEQv9HMaJAiqeHY0un6ZQ==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -5560,13 +5560,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/core@8.1.8':
+  '@babel/core@8.1.9':
     dependencies:
       '@babel/code-frame': 8.1.8
-      '@babel/generator': 8.1.8
+      '@babel/generator': 8.1.9
       '@babel/helper-compilation-targets': 8.1.5
       '@babel/helpers': 8.1.8
-      '@babel/parser': 8.1.8
+      '@babel/parser': 8.1.9
       '@babel/template': 8.1.5
       '@babel/traverse': 8.1.8
       '@babel/types': 8.1.8
@@ -5588,9 +5588,9 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       jsesc: 3.1.0
 
-  '@babel/generator@8.1.8':
+  '@babel/generator@8.1.9':
     dependencies:
-      '@babel/parser': 8.1.8
+      '@babel/parser': 8.1.9
       '@babel/types': 8.1.8
       '@jridgewell/gen-mapping': 0.4.0-beta.0
       '@jridgewell/trace-mapping': 0.3.31
@@ -5659,7 +5659,7 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.7
 
-  '@babel/parser@8.1.8':
+  '@babel/parser@8.1.9':
     dependencies:
       '@babel/types': 8.1.8
 
@@ -5674,7 +5674,7 @@ snapshots:
   '@babel/template@8.1.5':
     dependencies:
       '@babel/code-frame': 8.1.8
-      '@babel/parser': 8.1.8
+      '@babel/parser': 8.1.9
       '@babel/types': 8.1.8
 
   '@babel/traverse@7.29.7':
@@ -5692,9 +5692,9 @@ snapshots:
   '@babel/traverse@8.1.8':
     dependencies:
       '@babel/code-frame': 8.1.8
-      '@babel/generator': 8.1.8
+      '@babel/generator': 8.1.9
       '@babel/helper-globals': 8.1.7
-      '@babel/parser': 8.1.8
+      '@babel/parser': 8.1.9
       '@babel/template': 8.1.5
       '@babel/types': 8.1.8
       obug: 3.0.0
@@ -5709,9 +5709,9 @@ snapshots:
       '@babel/helper-string-parser': 8.1.8
       '@babel/helper-validator-identifier': 8.1.8
 
-  '@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)':
+  '@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)':
     dependencies:
-      '@better-auth/utils': 0.5.2
+      '@better-auth/utils': 0.5.3
       '@better-fetch/fetch': 1.3.3
       '@standard-schema/spec': 1.1.0
       better-call: 1.4.6(zod@4.6.7)
@@ -5722,59 +5722,59 @@ snapshots:
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
 
-  '@better-auth/drizzle-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)':
+  '@better-auth/drizzle-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
+      '@better-auth/utils': 0.5.3
 
-  '@better-auth/infra@0.4.36(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(better-auth@1.7.30(fa1d1cbc7cd773a13c20fa2111d13bc8))(zod@4.6.7)':
+  '@better-auth/infra@0.4.36(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(better-auth@1.7.31(83f3b486811b5a43e78dc7240f7a8ff9))(zod@4.6.7)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
       '@better-auth/utils': 0.5.1
       '@better-fetch/fetch': 1.3.3
       '@noble/hashes': 2.2.0
       '@xmldom/xmldom': 0.9.12
-      better-auth: 1.7.30(fa1d1cbc7cd773a13c20fa2111d13bc8)
+      better-auth: 1.7.31(83f3b486811b5a43e78dc7240f7a8ff9)
       better-call: 1.4.6(zod@4.6.7)
       jose: 6.2.12
       libphonenumber-js: 1.13.14
       zod: 4.6.7
 
-  '@better-auth/kysely-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)(kysely@0.29.4)':
+  '@better-auth/kysely-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)(kysely@0.29.4)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
+      '@better-auth/utils': 0.5.3
     optionalDependencies:
       kysely: 0.29.4
 
-  '@better-auth/memory-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)':
+  '@better-auth/memory-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
+      '@better-auth/utils': 0.5.3
 
-  '@better-auth/mongo-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)':
+  '@better-auth/mongo-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
+      '@better-auth/utils': 0.5.3
 
-  '@better-auth/prisma-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)(prisma@8.0.0-rc.45(@effect/platform-bun@4.2.0(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@types/node@24.19.5)(@types/pg@8.23.1)(@types/react@19.3.4)(arktype@2.2.10)(bare-buffer@3.7.4)(magicast@0.5.3)(oxc-resolver@11.24.2)(pg@8.23.1)(redis@6.4.0(@opentelemetry/api@1.9.1))(temporal-polyfill@1.0.9)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))(ws@8.23.1)(zod@4.6.7))':
+  '@better-auth/prisma-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)(prisma@8.0.0-rc.45(@effect/platform-bun@4.2.0(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@types/node@24.19.5)(@types/pg@8.23.1)(@types/react@19.3.4)(arktype@2.2.10)(bare-buffer@3.7.4)(magicast@0.5.3)(oxc-resolver@11.24.2)(pg@8.23.1)(redis@6.4.0(@opentelemetry/api@1.9.1))(temporal-polyfill@1.0.9)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))(ws@8.23.1)(zod@4.6.7))':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
+      '@better-auth/utils': 0.5.3
     optionalDependencies:
       prisma: 8.0.0-rc.45(@effect/platform-bun@4.2.0(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@types/node@24.19.5)(@types/pg@8.23.1)(@types/react@19.3.4)(arktype@2.2.10)(bare-buffer@3.7.4)(magicast@0.5.3)(oxc-resolver@11.24.2)(pg@8.23.1)(redis@6.4.0(@opentelemetry/api@1.9.1))(temporal-polyfill@1.0.9)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))(ws@8.23.1)(zod@4.6.7)
 
-  '@better-auth/telemetry@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)':
+  '@better-auth/telemetry@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
+      '@better-auth/utils': 0.5.3
       '@better-fetch/fetch': 1.3.3
 
   '@better-auth/utils@0.5.1':
     dependencies:
       '@noble/hashes': 2.2.0
 
-  '@better-auth/utils@0.5.2':
+  '@better-auth/utils@0.5.3':
     dependencies:
       '@noble/hashes': 2.2.0
 
@@ -6856,9 +6856,9 @@ snapshots:
     dependencies:
       openapi-fetch: 0.14.0
 
-  '@prisma/orm-better-auth@8.0.0-rc.29(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@prisma/orm-family-sql@8.0.0-rc.29(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(@prisma/orm-toolchain@8.0.0-rc.29(@prisma/cli-engine@0.12.2(@prisma/management-api-sdk@1.119.0)(magicast@0.5.3))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(magicast@0.5.3)(typescript@7.1.2))(typescript@7.1.2))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(@prisma/orm-toolchain@8.0.0-rc.29(@prisma/cli-engine@0.12.2(@prisma/management-api-sdk@1.119.0)(magicast@0.5.3))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(magicast@0.5.3)(typescript@7.1.2))(typescript@7.1.2)':
+  '@prisma/orm-better-auth@8.0.0-rc.29(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@prisma/orm-family-sql@8.0.0-rc.29(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(@prisma/orm-toolchain@8.0.0-rc.29(@prisma/cli-engine@0.12.2(@prisma/management-api-sdk@1.119.0)(magicast@0.5.3))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(magicast@0.5.3)(typescript@7.1.2))(typescript@7.1.2))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(@prisma/orm-toolchain@8.0.0-rc.29(@prisma/cli-engine@0.12.2(@prisma/management-api-sdk@1.119.0)(magicast@0.5.3))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(magicast@0.5.3)(typescript@7.1.2))(typescript@7.1.2)':
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
       '@prisma/orm-family-sql': 8.0.0-rc.29(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(@prisma/orm-toolchain@8.0.0-rc.29(@prisma/cli-engine@0.12.2(@prisma/management-api-sdk@1.119.0)(magicast@0.5.3))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(magicast@0.5.3)(typescript@7.1.2))(typescript@7.1.2)
       '@prisma/orm-framework': 8.0.0-rc.29(typescript@7.1.2)
       '@prisma/orm-toolchain': 8.0.0-rc.29(@prisma/cli-engine@0.12.2(@prisma/management-api-sdk@1.119.0)(magicast@0.5.3))(@prisma/orm-framework@8.0.0-rc.29(typescript@7.1.2))(magicast@0.5.3)(typescript@7.1.2)
@@ -7034,9 +7034,9 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.2.16':
     optional: true
 
-  '@rolldown/plugin-babel@0.3.2(@babel/core@8.1.8)(@babel/runtime@7.29.7)(rolldown@1.2.16)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))':
+  '@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.7)(rolldown@1.2.16)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))':
     dependencies:
-      '@babel/core': 8.1.8
+      '@babel/core': 8.1.9
       artichokie: 0.4.5
       picomatch: 4.0.7
       rolldown: 1.2.16
@@ -7239,7 +7239,7 @@ snapshots:
       picocolors: 1.1.1
       pretty-format: 27.5.1
 
-  '@testing-library/jest-dom@8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))':
+  '@testing-library/jest-dom@8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))':
     dependencies:
       '@adobe/css-tools': 4.5.0
       '@testing-library/dom': 10.4.2
@@ -7249,7 +7249,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -7437,9 +7437,9 @@ snapshots:
     dependencies:
       uncrypto: 0.1.3
 
-  '@vercel/analytics@2.0.1(next@16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@vercel/analytics@2.0.1(next@16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
-      next: 16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
 
   '@vercel/detect-agent@1.2.7': {}
@@ -7463,27 +7463,27 @@ snapshots:
       - rollup
       - supports-color
 
-  '@vercel/speed-insights@2.1.1(next@16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@vercel/speed-insights@2.1.1(next@16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
-      next: 16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
 
-  '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.8)(@babel/runtime@7.29.7)(rolldown@1.2.16)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(babel-plugin-react-compiler@1.0.0)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))':
+  '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.7)(rolldown@1.2.16)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(babel-plugin-react-compiler@1.0.0)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)
     optionalDependencies:
-      '@rolldown/plugin-babel': 0.3.2(@babel/core@8.1.8)(@babel/runtime@7.29.7)(rolldown@1.2.16)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
+      '@rolldown/plugin-babel': 0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.7)(rolldown@1.2.16)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
       babel-plugin-react-compiler: 1.0.0
 
-  '@vitest/mocker@5.1.2(msw@3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))':
+  '@vitest/mocker@5.1.2(msw@3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      msw: 3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
+      msw: 3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
       vite: 8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)
 
   '@vitest/spy@5.1.2': {}
@@ -7723,16 +7723,16 @@ snapshots:
       is-alphanumerical: 2.0.1
       is-decimal: 2.0.1
 
-  better-auth@1.7.30(fa1d1cbc7cd773a13c20fa2111d13bc8):
+  better-auth@1.7.31(83f3b486811b5a43e78dc7240f7a8ff9):
     dependencies:
-      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
-      '@better-auth/drizzle-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)
-      '@better-auth/kysely-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)(kysely@0.29.4)
-      '@better-auth/memory-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)
-      '@better-auth/mongo-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)
-      '@better-auth/prisma-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)(prisma@8.0.0-rc.45(@effect/platform-bun@4.2.0(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@types/node@24.19.5)(@types/pg@8.23.1)(@types/react@19.3.4)(arktype@2.2.10)(bare-buffer@3.7.4)(magicast@0.5.3)(oxc-resolver@11.24.2)(pg@8.23.1)(redis@6.4.0(@opentelemetry/api@1.9.1))(temporal-polyfill@1.0.9)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))(ws@8.23.1)(zod@4.6.7))
-      '@better-auth/telemetry': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)
-      '@better-auth/utils': 0.5.2
+      '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1)
+      '@better-auth/drizzle-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)
+      '@better-auth/kysely-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)(kysely@0.29.4)
+      '@better-auth/memory-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)
+      '@better-auth/mongo-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)
+      '@better-auth/prisma-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)(prisma@8.0.0-rc.45(@effect/platform-bun@4.2.0(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@types/node@24.19.5)(@types/pg@8.23.1)(@types/react@19.3.4)(arktype@2.2.10)(bare-buffer@3.7.4)(magicast@0.5.3)(oxc-resolver@11.24.2)(pg@8.23.1)(redis@6.4.0(@opentelemetry/api@1.9.1))(temporal-polyfill@1.0.9)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))(ws@8.23.1)(zod@4.6.7))
+      '@better-auth/telemetry': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.4)(nanostores@1.4.1))(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)
+      '@better-auth/utils': 0.5.3
       '@better-fetch/fetch': 1.3.3
       '@noble/ciphers': 2.2.0
       '@noble/hashes': 2.2.0
@@ -7744,12 +7744,12 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       mysql2: 3.26.1(@types/node@24.19.5)
-      next: 16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       pg: 8.23.1
       prisma: 8.0.0-rc.45(@effect/platform-bun@4.2.0(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0(@opentelemetry/api@1.9.1)))(@types/node@24.19.5)(@types/pg@8.23.1)(@types/react@19.3.4)(arktype@2.2.10)(bare-buffer@3.7.4)(magicast@0.5.3)(oxc-resolver@11.24.2)(pg@8.23.1)(redis@6.4.0(@opentelemetry/api@1.9.1))(temporal-polyfill@1.0.9)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))(ws@8.23.1)(zod@4.6.7)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
     transitivePeerDependencies:
       - '@opentelemetry/api'
 
@@ -8453,7 +8453,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@5.6.0:
+  js-yaml@5.6.1:
     dependencies:
       argparse: 3.0.3
 
@@ -8598,14 +8598,14 @@ snapshots:
       '@babel/types': 7.29.7
       source-map-js: 1.2.1
 
-  mcp-handler@2.6.0(@modelcontextprotocol/server@2.6.0)(@opentelemetry/api@1.9.1)(next@16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
+  mcp-handler@2.6.0(@modelcontextprotocol/server@2.6.0)(@opentelemetry/api@1.9.1)(next@16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
     dependencies:
       '@modelcontextprotocol/server': 2.6.0
       chalk: 5.6.2
       commander: 11.1.0
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
-      next: 16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   mdast-util-from-markdown@2.0.3:
     dependencies:
@@ -8867,7 +8867,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  msw@3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)):
+  msw@3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)):
     dependencies:
       '@inquirer/confirm': 6.4.2(@types/node@24.19.5)
       '@msw/url': 0.1.3
@@ -8908,7 +8908,7 @@ snapshots:
 
   neverthrow@7.2.0: {}
 
-  next@16.5.3(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.5.3(@babel/core@8.1.9)(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.3
       '@next/safe-image-optimization': 0.0.5
@@ -8918,7 +8918,7 @@ snapshots:
       postcss: 8.5.23
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      styled-jsx: 5.1.6(@babel/core@8.1.8)(react@19.3.1)
+      styled-jsx: 5.1.6(@babel/core@8.1.9)(react@19.3.1)
     optionalDependencies:
       '@next/swc-darwin-arm64': 16.5.3
       '@next/swc-darwin-x64': 16.5.3
@@ -9695,12 +9695,12 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.9
 
-  styled-jsx@5.1.6(@babel/core@8.1.8)(react@19.3.1):
+  styled-jsx@5.1.6(@babel/core@8.1.9)(react@19.3.1):
     dependencies:
       client-only: 0.0.1
       react: 19.3.1
     optionalDependencies:
-      '@babel/core': 8.1.8
+      '@babel/core': 8.1.9
 
   tagged-tag@1.0.0: {}
 
@@ -9959,10 +9959,10 @@ snapshots:
       jiti: 2.7.0
       yaml: 2.9.0
 
-  vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)):
+  vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(jsdom@31.3.0(@noble/hashes@2.2.0))(msw@3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(msw@3.0.11(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
+      '@vitest/mocker': 5.1.2(msw@3.0.12(@types/node@24.19.5)(typescript@7.1.2)(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0)))(vite@8.3.2(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
