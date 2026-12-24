@@ -56,7 +56,7 @@
   "devDependencies": {
     "@babel/core": "8.1.9",
     "@electric-sql/pglite": "0.6.4",
-    "@electric-sql/pglite-socket": "0.3.4",
+    "@electric-sql/pglite-socket": "0.3.5",
     "@rolldown/plugin-babel": "0.3.2",
     "@tailwindcss/turbopack": "4.3.5",
     "@testing-library/dom": "10.4.2",
