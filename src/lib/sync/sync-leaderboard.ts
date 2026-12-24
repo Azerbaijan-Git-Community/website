@@ -173,16 +173,16 @@ function persistUser(userId: string, data: UserData, weekKey: string, monthKey: 
 
   return db.transaction(async (tx) => {
     const { GithubStats, GithubStatsSnapshot } = tx.orm.public;
-    await GithubStats.upsert({ create: { userId, ...allTime }, update: allTime, conflictOn: { userId } });
+    await GithubStats.upsert({ create: { userId, ...allTime }, update: allTime, conflictOn: ["userId"] });
     await GithubStatsSnapshot.upsert({
       create: { userId, period: "WEEKLY", periodKey: weekKey, ...weekly },
       update: weekly,
-      conflictOn: { userId, period: "WEEKLY", periodKey: weekKey },
+      conflictOn: ["userId", "period", "periodKey"],
     });
     await GithubStatsSnapshot.upsert({
       create: { userId, period: "MONTHLY", periodKey: monthKey, ...monthly },
       update: monthly,
-      conflictOn: { userId, period: "MONTHLY", periodKey: monthKey },
+      conflictOn: ["userId", "period", "periodKey"],
     });
   });
 }

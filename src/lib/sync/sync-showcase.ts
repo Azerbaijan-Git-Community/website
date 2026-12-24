@@ -202,7 +202,7 @@ export async function syncShowcase(): Promise<{ synced: number; skipped: number;
         return db.orm.public.ShowcaseProject.upsert({
           create: { repo: project.repo, ...(createdAt ? { createdAt } : {}), ...shared },
           update: shared,
-          conflictOn: { repo: project.repo },
+          conflictOn: ["repo"],
         });
       }),
     );
