@@ -61,7 +61,7 @@ export async function GET(req: NextRequest) {
     const connection = await OmicronConnection.upsert({
       create: { userId, ...fields },
       update: fields,
-      conflictOn: { userId },
+      conflictOn: ["userId"],
     });
 
     // The daily reconcile picks this up if it fails, so the member still gets connected.
