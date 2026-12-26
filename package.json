@@ -29,7 +29,7 @@
     "@upstash/redis": "1.41.1",
     "@vercel/analytics": "2.0.1",
     "@vercel/speed-insights": "2.1.1",
-    "better-auth": "1.7.31",
+    "better-auth": "1.7.32",
     "dotenv": "18.0.10",
     "hast-util-to-html": "9.0.7",
     "hast-util-to-jsx-runtime": "2.3.7",
