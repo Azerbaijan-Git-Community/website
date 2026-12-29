@@ -19,7 +19,7 @@
     "react-doctor": "react-doctor --verbose"
   },
   "dependencies": {
-    "@better-auth/infra": "0.4.37",
+    "@better-auth/infra": "0.4.38",
     "@modelcontextprotocol/server": "2.6.0",
     "@prisma/orm-better-auth": "8.0.1",
     "@prisma/orm-postgres": "8.0.1",
