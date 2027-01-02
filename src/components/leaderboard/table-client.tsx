@@ -122,7 +122,7 @@ export function TableClient({ allData, currentUserId }: TableClientProps) {
                         >
                           <td className="px-6 py-4">
                             <div
-                              className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-sm ${getRankBadgeClass(rank)}`}
+                              className={`inline-flex size-10 items-center justify-center rounded-full text-sm ${getRankBadgeClass(rank)}`}
                             >
                               {getRankIcon(rank) || `#${rank}`}
                             </div>
@@ -192,7 +192,7 @@ export function TableClient({ allData, currentUserId }: TableClientProps) {
                   >
                     <div className="absolute top-4 right-4">
                       <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-full text-sm ${getRankBadgeClass(rank)}`}
+                        className={`flex size-12 items-center justify-center rounded-full text-sm ${getRankBadgeClass(rank)}`}
                       >
                         {getRankIcon(rank) || `#${rank}`}
                       </div>

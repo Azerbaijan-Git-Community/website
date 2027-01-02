@@ -64,7 +64,7 @@ export function ImpactSection() {
               whileHover={{ y: -5 }}
               className="glass flex flex-col rounded-xl p-8 shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
             >
-              <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl text-2xl ${item.color}`}>
+              <div className={`mb-4 flex size-12 items-center justify-center rounded-xl text-2xl ${item.color}`}>
                 <item.Icon size={24} />
               </div>
               <h3 className="mb-2 font-outfit text-xl font-bold">{item.title}</h3>

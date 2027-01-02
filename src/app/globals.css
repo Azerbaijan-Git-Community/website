@@ -200,7 +200,7 @@ body {
 .prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   color: var(--color-hi);
   background: var(--color-overlay);
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   padding: 2px 6px;
   font-size: 0.875em;
 }
@@ -227,7 +227,7 @@ body {
   border-collapse: collapse;
   width: 100%;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-line);
 }
 
@@ -263,7 +263,7 @@ body {
 [data-rehype-pretty-code-figure] pre {
   background: var(--color-surface) !important;
   border: 1px solid var(--color-line);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 16px;
   overflow-x: auto;
 }
@@ -285,7 +285,7 @@ body {
   padding: 8px 16px;
   border: 1px solid var(--color-line);
   border-bottom: none;
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 [data-rehype-pretty-code-title] + div > pre {

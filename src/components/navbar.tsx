@@ -25,7 +25,7 @@ async function NavAuth() {
 export function Navbar() {
   return (
     <nav className="fixed top-0 left-0 z-50 flex h-18 w-full items-center border-b border-line bg-[rgba(13,17,23,0.8)] backdrop-blur-md">
-      <div className="mx-auto flex h-full w-full max-w-300 items-center justify-between px-8">
+      <div className="mx-auto flex size-full max-w-300 items-center justify-between px-8">
         {/* Logo */}
         <Link href="/" className="flex w-30 items-center">
           <Image

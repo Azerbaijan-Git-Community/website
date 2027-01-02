@@ -19,7 +19,7 @@ export function Toaster() {
       style={themeVars}
       icons={{
         success: <PiCheckCircleFill className="size-4 text-lime" />,
-        error: <PiXCircleFill className="size-4 text-[#f85149]" />,
+        error: <PiXCircleFill className="size-4 text-danger" />,
         warning: <PiWarningCircleFill className="size-4 text-icon-orange" />,
         info: <PiInfoFill className="size-4 text-blue" />,
       }}

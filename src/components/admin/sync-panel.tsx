@@ -121,7 +121,7 @@ export function SyncPanel() {
                   {result && (
                     <span
                       className={`inline-flex items-center gap-1 font-mono text-[11px] ${
-                        result.status === "ok" ? "text-lime" : "text-icon-pink"
+                        result.status === "ok" ? "text-lime" : "text-danger"
                       }`}
                     >
                       {result.status === "ok" ? (

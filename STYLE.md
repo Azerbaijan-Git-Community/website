@@ -240,9 +240,5 @@ Input: `rounded-md border border-line bg-canvas px-3 py-2 font-mono text-sm text
 
 Worth fixing when touching these areas:
 
-1. `#f85149` is still hardcoded in [`toaster.tsx`](src/components/toaster.tsx) and [`endpoint-card.tsx`](src/components/api-docs/endpoint-card.tsx); use `text-danger`. The admin sync panel shows errors in `icon-pink` instead of `danger`.
-2. The recurring translucent values (`rgba(48,54,61,0.5)`, `rgba(13,17,23,0.5)`, the card shadow) are repeated ~30 times; they could become tokens or helper classes.
-3. Landing CTAs (`hero-section`, `join-section`) don't set `font-outfit`, unlike the other buttons.
-4. Prose and code-block styles in `globals.css` use raw `4px`/`8px` radii instead of the radius tokens.
-5. Inter is loaded on every page but almost unused; either apply it to `body` or drop it from `fonts.ts`.
-6. Mixed `h-12 w-12` and `size-12`; prefer `size-*`.
+1. The recurring translucent values (`rgba(48,54,61,0.5)`, `rgba(13,17,23,0.5)`, the card shadow) are repeated ~30 times; they could become tokens or helper classes.
+2. Inter is loaded on every page but almost unused; either apply it to `body` or drop it from `fonts.ts`.
