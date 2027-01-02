@@ -18,13 +18,13 @@ export function HeroSection() {
           <div className="flex flex-wrap gap-4">
             <SmoothLink
               href="#join"
-              className="inline-flex items-center justify-center rounded-md bg-green px-8 py-4 text-lg font-semibold text-black transition-[transform,background-color,box-shadow] hover:-translate-y-0.5 hover:bg-lime hover:shadow-[0_0_15px_rgba(46,160,67,0.4)]"
+              className="inline-flex items-center justify-center rounded-md bg-green px-8 py-4 font-outfit text-lg font-semibold text-black transition-[transform,background-color,box-shadow] hover:-translate-y-0.5 hover:bg-lime hover:shadow-[0_0_15px_rgba(46,160,67,0.4)]"
             >
               Start Contributing
             </SmoothLink>
             <SmoothLink
               href="#about"
-              className="inline-flex items-center justify-center rounded-md border border-line px-8 py-4 text-lg font-semibold text-hi transition-[transform,background-color,border-color] hover:-translate-y-0.5 hover:border-lo hover:bg-overlay"
+              className="inline-flex items-center justify-center rounded-md border border-line px-8 py-4 font-outfit text-lg font-semibold text-hi transition-[transform,background-color,border-color] hover:-translate-y-0.5 hover:border-lo hover:bg-overlay"
             >
               View Our Goal
             </SmoothLink>
